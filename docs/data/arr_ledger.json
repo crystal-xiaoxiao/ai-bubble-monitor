@@ -275,6 +275,49 @@
       "notes": "Reuters investor-source reading after the September headline correction. Net means OpenAI recognizes its share of certain partner sales; it is not a universal subtraction of all revenue-sharing or compute costs. Do not compare against the earlier $70B headline as an economic decline.",
       "is_forecast": false,
       "basis_confirmation_id": "openai-net-cloud-sales-2026-10-09"
+    },
+    {
+      "id": "anthropic-2026-09-30-gross",
+      "company": "Anthropic",
+      "as_of": "2026-09-30",
+      "as_of_precision": "month_end",
+      "amount_usd_bn": 71,
+      "basis": "gross",
+      "reported_qualifier": "about",
+      "source_date": "2026-11-10",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+      "accessed_at": "2026-11-15T23:16:25.227265Z",
+      "source_type": "company",
+      "raw_reading": {
+        "run_rate_usd_bn": 71,
+        "period": "September 30, 2026",
+        "derivation": "October 31 run rate about $81B, up about $10B during October"
+      },
+      "notes": "Company filing states October 31 Run-Rate Revenue was approximately $81B and increased approximately $10B during October; $71B is the disclosed arithmetic September 30 actual, not a forecast or interpolation.",
+      "is_forecast": false,
+      "basis_confirmation_id": "anthropic-gross-cloud-sales-2026-10-09",
+      "basis_classification": "retrospective_confirmation_of_company_reporting_method"
+    },
+    {
+      "id": "anthropic-2026-10-31-gross",
+      "company": "Anthropic",
+      "as_of": "2026-10-31",
+      "as_of_precision": "month_end",
+      "amount_usd_bn": 81,
+      "basis": "gross",
+      "reported_qualifier": "about",
+      "source_date": "2026-11-10",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+      "accessed_at": "2026-11-15T23:16:25.227265Z",
+      "source_type": "company",
+      "raw_reading": {
+        "run_rate_usd_bn": 81,
+        "period": "October 31, 2026"
+      },
+      "notes": "Company S-1/A actual Run-Rate Revenue as of October 31, reported as approximately $81B; not a forecast.",
+      "is_forecast": false,
+      "basis_confirmation_id": "anthropic-gross-cloud-sales-2026-10-09",
+      "basis_classification": "retrospective_confirmation_of_company_reporting_method"
     }
   ],
   "basis_confirmations": [

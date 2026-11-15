@@ -237,6 +237,70 @@
       "amount_usd_b": 0.85,
       "source_url": "https://ciphermining.gcs-web.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd",
       "note": "$850M 0.000% convertible senior notes due 2032 completed; proceeds fund additional Barber Lake equity investment. Current-week new deal, below $10B."
+    },
+    {
+      "date": "2026-11-09",
+      "borrower": "Equinix Europe",
+      "instrument": "bond",
+      "amount_usd_b": 2.800675,
+      "source_url": "https://investor.equinix.com/news-events/press-releases/detail/1159/equinix-prices-2-5-billion-of-green-bonds",
+      "note": "Two euro green-bond tranches totaling €2.5B, converted at the contemporaneous 1.12027 USD/EUR rate; current-week issuance."
+    },
+    {
+      "date": "2026-11-10",
+      "borrower": "Blue Owl / GCDC3",
+      "instrument": "mortgage",
+      "amount_usd_b": 0.5126,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526415181/d91491d8k.htm",
+      "note": "$512.6M data-center mortgage financing disclosed in the November 10 8-K; current-week deal."
+    },
+    {
+      "date": "2026-11-12",
+      "borrower": "Meta Platforms (EUR notes)",
+      "instrument": "bond",
+      "amount_usd_b": 10.08,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680126000201/meta-20261112.htm",
+      "note": "€9B multi-tranche notes converted at 1.12 USD/EUR; current-week financing and individually above the $10B notification threshold."
+    },
+    {
+      "date": "2026-11-12",
+      "borrower": "Rowan Digital Infrastructure",
+      "instrument": "loan",
+      "amount_usd_b": 1.545,
+      "source_url": "https://rowan.digital/news/rowan-closes-1-545-billion-financing-for-ai-data-centers",
+      "note": "$600M term-loan upsize, $590M revolving facility and $355M letter-of-credit facility; current-week financing."
+    },
+    {
+      "date": "2026-11-09",
+      "borrower": "WhiteFiber NC-1",
+      "instrument": "loan",
+      "amount_usd_b": 0.3,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2062693/000121390026112432/ea0262603-8k_whitefiber.htm",
+      "note": "$300M financing commitments for the NC-1 AI data-center project; current-week deal."
+    },
+    {
+      "date": "2026-11-05",
+      "borrower": "Meta Platforms (USD notes)",
+      "instrument": "bond",
+      "amount_usd_b": 15.0,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680126000194/meta-20261105.htm",
+      "note": "$15B U.S. dollar notes; historical catch-up found within the ten-day weekly search lookback."
+    },
+    {
+      "date": "2026-11-05",
+      "borrower": "Alphabet (EUR notes)",
+      "instrument": "bond",
+      "amount_usd_b": 6.7296,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000121/goog-20261105.htm",
+      "note": "€6B notes converted at 1.1216 USD/EUR; historical catch-up found within the ten-day lookback."
+    },
+    {
+      "date": "2026-11-05",
+      "borrower": "Haoyang Data",
+      "instrument": "loan",
+      "amount_usd_b": 0.59,
+      "source_url": "https://www.haoyangdata.com/news/haoyang-closes-590-million-data-center-financing",
+      "note": "$590M data-center financing; historical catch-up found within the ten-day lookback."
     }
   ],
   "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the $570B annual all-in financing anchor. Total recorded amount $248.152B as of 2026-11-01; includes $4.2B historical catch-up and $0.521B current-week new debt."

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "basis": "signed_customer_financing_including_guarantees",
-  "as_of": "2026-10-12",
+  "as_of": "2026-11-15",
   "effective_from_cycle": "2026-10-18",
   "rebuilt_at": "2026-10-12T10:46:21.666Z",
-  "latest_identified_signed_change_date": "2026-09-17",
+  "latest_identified_signed_change_date": "2026-07-24",
   "legacy_comparison_note": "首次按已签约股权/贷款/可转债和融资担保重建，含已执行担保合同的累计法律上限；与旧43–45%不可比。",
   "legacy_comparison_note_en": "First rebuild on signed equity, loans/convertibles and financing guarantees, including executed contractual guarantee caps. Not comparable with the old 43–45% series.",
   "method": {
@@ -571,6 +571,29 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000044/crwv-20260123.htm",
       "accessed_at": "2026-10-12T10:46:21.666Z",
       "notes": "SEC 8-K confirms January 23 securities purchase agreement and completed cash sale: 22,935,780 shares at $87.20, aggregate $2B. Separate from 2023 funding and 2025 IPO."
+    },
+    {
+      "id": "naver-strategic-equity-20260724",
+      "customer": "NAVER",
+      "instrument": "equity",
+      "amount_usd_bn": 1.0,
+      "signed_amount_usd_bn": 1.0,
+      "status": "drawn",
+      "announcement_date": "2026-07-24",
+      "signed_date": "2026-07-24",
+      "drawn_date": "2026-11-06",
+      "source_date": "2026-11-06",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106800553",
+      "accessed_at": "2026-11-15T23:16:25.227265Z",
+      "notes": "NVIDIA and NAVER signed a $1B strategic equity investment on July 24; the November 6 DART filing confirms payment completion. This is a source-audit catch-up, not a newly signed commitment this week.",
+      "supporting_sources": [
+        {
+          "url": "https://www.navercorp.com/media/pressReleasesDetail?seq=34927",
+          "source_date": "2026-07-24",
+          "accessed_at": "2026-11-15T23:16:25.227265Z",
+          "supports": "Signed $1B strategic equity investment and announcement date"
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -714,8 +737,8 @@
     "revenue_usd_bn": 302.969,
     "measurement_note": "Each quarter taken from its reported quarter table. Latest six-month table 177,837M differs by 1M from 81,615M + 96,221M; use explicit four-quarter sum 302,969M, preserve the source discrepancy rather than silently change Q1."
   },
-  "total_signed_usd_bn": 163.55239938446,
-  "ratio_pct": 53.9832126,
+  "total_signed_usd_bn": 164.55239938446,
+  "ratio_pct": 54.3132789,
   "ratio_is_lower_bound": true,
   "status_supported_by_lower_bound": "red",
   "change_control": {
