@@ -5,20 +5,20 @@
     "dedupe_rule": "borrower + amount 近似 + 公告日 ±7 天视为同一 deal，多篇报道只记一次",
     "coverage_note": "deals 为 2026 年内可公开追溯的大额 deal 流水（非完备清单，完备口径以 ms_anchor 为准）；单笔 ≥$10B 的新 deal 需同时写入 wow_changes 与飞书推送"
   },
-  "last_full_recon": "2026-10-25",
+  "last_full_recon": "2026-11-22",
   "ms_anchor": {
-    "numerator_usd_b": 570,
+    "numerator_usd_b": 735.0,
     "numerator_range_usd_b": [
-      506,
-      600
+      735.0,
+      782.0
     ],
-    "as_of": "2026-10-25",
-    "source": "Morgan Stanley 2026 full-year all-in AI debt forecast $570B remains the scope-matched center. Full reconciliation on 2026-10-25 cross-checked the forecast against at least $466B issued through September plus the separately announced $40B SpaceX financing, and Goldman Sachs' nearly $500B YTD estimate. These checks are not added to the anchor when scope may overlap.",
+    "as_of": "2026-11-22",
+    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance by October across bonds, loans, project finance and securitisation. Adding only non-overlapping financing first priced/signed/closed after the October cutoff gives >$734.9825625B, reported conservatively as a $735B floor. The source notes untrackable private transactions, and the $782B priced/closed transaction tracker is retained as an upper cross-check rather than added. The former Morgan Stanley $570B full-year forecast is superseded by actual issuance already above that level.",
     "offbs_spv_usd_b": 105,
     "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资"
   },
   "capex_denominator_usd_b": 1000,
-  "denominator_note": "2026E comprehensive global AI infrastructure investment approximately $1.0T, using Goldman Sachs' August global estimate as the scope-matched denominator; Gartner's October nearly-$1T infrastructure forecast and TrendForce's $957B nine-CSP subset are cross-checks, not additive components. Leases are excluded where separable and overlapping tenant/developer spend is not double counted.",
+  "denominator_note": "2026E comprehensive global AI investment about $1.0T from Goldman Sachs' August scope-matched estimate: public and private companies, non-hyperscalers and non-US investment are included; 2022 baseline capex is subtracted and financial leases are excluded where possible. Gartner's November $1.563T AI-infrastructure-spending forecast uses a wider vendor-spending taxonomy and is retained only as a non-additive scope cross-check.",
   "deals": [
     {
       "date": "2026-04-15",
@@ -202,9 +202,9 @@
       "date": "2026-10-25",
       "borrower": "SpaceX",
       "instrument": "private_credit",
-      "amount_usd_b": 40.0,
-      "source_url": "https://www.reuters.com/business/media-telecom/musk-says-spacex-has-closed-40-billion-debt-deal-2026-10-25/",
-      "note": "Elon Musk said the $40B callable debt financing had closed. Public reporting did not disclose tranche/pricing detail and noted that the precise meaning of closed was unclear; recorded at stated signed/closed amount with that limitation. Weekly new deal ≥$10B."
+      "amount_usd_b": 44.0,
+      "source_url": "https://ir.apollo.com/news-events/press-releases/detail/662/apollo-and-goldman-sachs-announce-pricing-of-44-billion",
+      "note": "Same GPU financing as the prior approximately $40B October commitment/close report. Apollo and Goldman announced successful pricing of approximately $44B of senior and subordinated notes on November 20; amount replaced, not appended as a second deal."
     },
     {
       "date": "2026-10-17",
@@ -301,7 +301,57 @@
       "amount_usd_b": 0.59,
       "source_url": "https://www.haoyangdata.com/news/haoyang-closes-590-million-data-center-financing",
       "note": "$590M data-center financing; historical catch-up found within the ten-day lookback."
+    },
+    {
+      "date": "2026-08-10",
+      "borrower": "Alphabet (USD notes)",
+      "instrument": "bond",
+      "amount_usd_b": 25.0,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526342390/d171253d8k.htm",
+      "note": "$25B aggregate senior notes closed August 10; historical omission found in the 2026-11-22 full reconciliation. Already inside the Fed by-October issuance floor, so not added again to the annual anchor."
+    },
+    {
+      "date": "2026-10-01",
+      "borrower": "Sharon AI",
+      "instrument": "private_credit",
+      "amount_usd_b": 0.356,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226046082/form424b3.htm",
+      "note": "$356M committed senior-secured GPU-backed SPV facility at 9.95%, entered October 1. The November 16 earnings reference is not a new deal; historical omission only. Already inside the Fed by-October floor."
+    },
+    {
+      "date": "2026-10-29",
+      "borrower": "Microsoft (USD notes)",
+      "instrument": "bond",
+      "amount_usd_b": 25.0,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+      "note": "$25B aggregate senior unsecured notes underwritten/priced October 29 and issued November 4. Historical pending lead resolved; treated as inside the Fed by-October floor to avoid double counting."
+    },
+    {
+      "date": "2026-11-04",
+      "borrower": "Oracle (USD notes)",
+      "instrument": "bond",
+      "amount_usd_b": 10.0,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526445846/d181336d424b2.htm",
+      "note": "$10B five-tranche senior unsecured notes issued November 4; prior pending lead resolved. Added to the post-October annual-anchor bridge."
+    },
+    {
+      "date": "2026-11-11",
+      "borrower": "Blackstone Digital Infrastructure Trust / AWS joint ventures",
+      "instrument": "mortgage",
+      "amount_usd_b": 2.5,
+      "status": "conditional_commitment",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm",
+      "note": "Debt commitment letters obtained for approximately $2.5B of new non-recourse mortgages on two AWS-leased campuses. Signed lender commitments, subject to closing conditions and not represented as drawn."
+    },
+    {
+      "date": "2026-11-18",
+      "borrower": "ChronoScale OD1 JV",
+      "instrument": "loan",
+      "amount_usd_b": 0.0746875,
+      "status": "closed",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226053103/form8-ka.htm",
+      "note": "$74.6875M external Macquarie term loan entered at the November 18 contribution closing. The separate $220M sponsor convertible note automatically converts into JV equity and is excluded to avoid treating sponsor equity funding as external AI debt."
     }
   ],
-  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the $570B annual all-in financing anchor. Total recorded amount $248.152B as of 2026-11-01; includes $4.2B historical catch-up and $0.521B current-week new debt."
+  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the full-scope annual financing anchor. Total recorded amount $353.4905625B after the 2026-11-22 full reconciliation."
 }

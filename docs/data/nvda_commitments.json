@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "basis": "signed_customer_financing_including_guarantees",
-  "as_of": "2026-11-15",
+  "as_of": "2026-11-22",
   "effective_from_cycle": "2026-10-18",
   "rebuilt_at": "2026-10-12T10:46:21.666Z",
-  "latest_identified_signed_change_date": "2026-07-24",
+  "latest_identified_signed_change_date": "2026-10-25",
   "legacy_comparison_note": "首次按已签约股权/贷款/可转债和融资担保重建，含已执行担保合同的累计法律上限；与旧43–45%不可比。",
   "legacy_comparison_note_en": "First rebuild on signed equity, loans/convertibles and financing guarantees, including executed contractual guarantee caps. Not comparable with the old 43–45% series.",
   "method": {
@@ -17,8 +17,8 @@
   },
   "coverage": {
     "complete": false,
-    "searched_at": "2026-10-12T10:46:21.666Z",
-    "scope": "Publicly identifiable customer financing commitments through October 12, 2026; major frontier labs, neoclouds and disclosed guarantee totals cross-checked.",
+    "searched_at": "2026-11-22T23:07:27Z",
+    "scope": "Publicly identifiable customer financing commitments through November 22, 2026, including the November 17 FY2027 Q3 package.",
     "unresolved_ids": [
       "nebius-private-placement-20241202",
       "lambda-series-d-20250220",
@@ -34,7 +34,8 @@
       "together-ai-series-b-20250220",
       "helix-founder-capital-20260611",
       "ai-cloud-lps-guarantees-counterparty-breakdown",
-      "prior-undisclosed-startup-rounds"
+      "prior-undisclosed-startup-rounds",
+      "power-systems-credit-support-counterparty-breakdown"
     ],
     "note": "Most privately held customers do not publish NVIDIA investor allocations. $3.5B guarantee total has only one identifiable $0.86034B component. The exact global per-deal total is not publicly reconstructible; the quantified floor already exceeds the 30% red threshold."
   },
@@ -594,6 +595,23 @@
           "supports": "Signed $1B strategic equity investment and announcement date"
         }
       ]
+    },
+    {
+      "id": "power-systems-credit-support-20261025",
+      "customer": "Select AI infrastructure partners (aggregate disclosed)",
+      "instrument": "financing_guarantee",
+      "amount_usd_bn": 9.5,
+      "signed_amount_usd_bn": 9.5,
+      "status": "signed",
+      "announcement_date": "2026-10-25",
+      "source_date": "2026-11-17",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+      "accessed_at": "2026-11-22T23:07:27Z",
+      "notes": "Q3 FY2027 CFO commentary reports a distinct $9.5B maximum gross exposure for power and systems credit support guarantees as of October 25, 2026; separate from $3.5B neocloud land/power/shell and $105B SB Energy rows. Counterparty detail is not disclosed; contingent and no payments inferred.",
+      "announcement_date_precision": "as_of_reporting_period",
+      "guarantee_payment_status": "contingent_not_paid",
+      "disclosure_level": "aggregate",
+      "exposure_basis": "gross_signed_legal_cap"
     }
   ],
   "exclusions": [
@@ -695,20 +713,16 @@
     {
       "id": "direct-customer-loans",
       "reason": "No individually quantified standalone NVIDIA cash loan identified in opened sources. This is a research coverage limit, not a claim that loans do not exist. Convertible/Safe commitments are itemized."
+    },
+    {
+      "id": "power-systems-credit-support-counterparty-breakdown",
+      "reason": "The $9.5B power-and-systems credit-support guarantee cap is disclosed only in aggregate; counterparties and individual signed caps are not public."
     }
   ],
   "ltm_revenue": {
-    "as_of": "2026-07-26",
+    "as_of": "2026-10-25",
     "basis": "GAAP quarterly revenue; sum four independently reported quarters",
     "quarters": [
-      {
-        "fiscal_period": "FY2026 Q3",
-        "period_end": "2025-10-26",
-        "revenue_usd_bn": 57.006,
-        "source_date": "2025-11-19",
-        "source_url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2026/default.aspx",
-        "accessed_at": "2026-10-12T10:39:19.188Z"
-      },
       {
         "fiscal_period": "FY2026 Q4",
         "period_end": "2026-01-25",
@@ -732,13 +746,21 @@
         "source_date": "2026-08-26",
         "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
         "accessed_at": "2026-10-12T10:39:19.188Z"
+      },
+      {
+        "fiscal_period": "FY2027 Q3",
+        "period_end": "2026-10-25",
+        "revenue_usd_bn": 115.844,
+        "source_date": "2026-11-17",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+        "accessed_at": "2026-11-22T23:07:27Z"
       }
     ],
-    "revenue_usd_bn": 302.969,
+    "revenue_usd_bn": 361.807,
     "measurement_note": "Each quarter taken from its reported quarter table. Latest six-month table 177,837M differs by 1M from 81,615M + 96,221M; use explicit four-quarter sum 302,969M, preserve the source discrepancy rather than silently change Q1."
   },
-  "total_signed_usd_bn": 164.55239938446,
-  "ratio_pct": 54.3132789,
+  "total_signed_usd_bn": 174.05239938446,
+  "ratio_pct": 48.10642120922481,
   "ratio_is_lower_bound": true,
   "status_supported_by_lower_bound": "red",
   "change_control": {
@@ -765,7 +787,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.html",
       "filing_date": "2026-08-26",
       "accessed_at": "2026-10-12T10:49:52.358Z"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "filing_date": "2026-11-17",
+      "accessed_at": "2026-11-22T23:07:27Z"
     }
   ],
-  "latest_quantified_signed_change_date": "2026-09-15"
+  "latest_quantified_signed_change_date": "2026-10-25"
 }
