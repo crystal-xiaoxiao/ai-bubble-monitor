@@ -7,13 +7,13 @@
   },
   "last_full_recon": "2026-11-22",
   "ms_anchor": {
-    "numerator_usd_b": 735.0,
+    "numerator_usd_b": 735.3044625,
     "numerator_range_usd_b": [
-      735.0,
+      735.3044625,
       782.0
     ],
-    "as_of": "2026-11-22",
-    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance by October across bonds, loans, project finance and securitisation. Adding only non-overlapping financing first priced/signed/closed after the October cutoff gives >$734.9825625B, reported conservatively as a $735B floor. The source notes untrackable private transactions, and the $782B priced/closed transaction tracker is retained as an upper cross-check rather than added. The former Morgan Stanley $570B full-year forecast is superseded by actual issuance already above that level.",
+    "as_of": "2026-11-29",
+    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B. Adding only the 2026-11-23 Applied Digital $0.300B closed bridge facility and Proxity $0.0219B signed private bond gives a current strict floor >$735.3044625B. The $782B cross-check remains unchanged because no full reconciliation is due this week.",
     "offbs_spv_usd_b": 105,
     "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资"
   },
@@ -351,7 +351,25 @@
       "status": "closed",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226053103/form8-ka.htm",
       "note": "$74.6875M external Macquarie term loan entered at the November 18 contribution closing. The separate $220M sponsor convertible note automatically converts into JV equity and is excluded to avoid treating sponsor equity funding as external AI debt."
+    },
+    {
+      "date": "2026-11-23",
+      "borrower": "Applied Digital (Delta Forge 1)",
+      "instrument": "loan",
+      "amount_usd_b": 0.3,
+      "status": "closed_facility",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm",
+      "note": "$300M senior-secured 364-day delayed-draw bridge facility closed November 23 for Delta Forge 1; SOFR +300bp. Draws remain subject to milestones and covenants, so this is the signed/closed ceiling rather than cash already drawn."
+    },
+    {
+      "date": "2026-11-23",
+      "borrower": "Proxity Data Centers (Loures campus)",
+      "instrument": "bond",
+      "amount_usd_b": 0.0219,
+      "status": "signed_facility",
+      "source_url": "https://www.datacenterdynamics.com/en/news/frux-provides-20-million-euros-in-financing-for-the-proxity-campus-in-lisbon/",
+      "note": "Frux Capital agreed nearly EUR20M/$21.9M through a two-year private bond, extendable one year, for Proxity's Loures campus. Arcano confirms the structure and phased draws; amount is a signed commitment rather than cash already drawn."
     }
   ],
-  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the full-scope annual financing anchor. Total recorded amount $353.4905625B after the 2026-11-22 full reconciliation."
+  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the full-scope annual financing anchor. Total recorded amount $353.8124625B after the 2026-11-29 weekly increment."
 }

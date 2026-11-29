@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "basis": "signed_customer_financing_including_guarantees",
-  "as_of": "2026-11-22",
+  "as_of": "2026-11-29",
   "effective_from_cycle": "2026-10-18",
   "rebuilt_at": "2026-10-12T10:46:21.666Z",
-  "latest_identified_signed_change_date": "2026-10-25",
+  "latest_identified_signed_change_date": "2026-11-23",
   "legacy_comparison_note": "首次按已签约股权/贷款/可转债和融资担保重建，含已执行担保合同的累计法律上限；与旧43–45%不可比。",
   "legacy_comparison_note_en": "First rebuild on signed equity, loans/convertibles and financing guarantees, including executed contractual guarantee caps. Not comparable with the old 43–45% series.",
   "method": {
@@ -17,8 +17,8 @@
   },
   "coverage": {
     "complete": false,
-    "searched_at": "2026-11-22T23:07:27Z",
-    "scope": "Publicly identifiable customer financing commitments through November 22, 2026, including the November 17 FY2027 Q3 package.",
+    "searched_at": "2026-11-29T23:01:54Z",
+    "scope": "Publicly identifiable customer financing commitments through November 29, 2026.",
     "unresolved_ids": [
       "nebius-private-placement-20241202",
       "lambda-series-d-20250220",
@@ -35,7 +35,8 @@
       "helix-founder-capital-20260611",
       "ai-cloud-lps-guarantees-counterparty-breakdown",
       "prior-undisclosed-startup-rounds",
-      "power-systems-credit-support-counterparty-breakdown"
+      "power-systems-credit-support-counterparty-breakdown",
+      "embo-seed-20261123"
     ],
     "note": "Most privately held customers do not publish NVIDIA investor allocations. $3.5B guarantee total has only one identifiable $0.86034B component. The exact global per-deal total is not publicly reconstructible; the quantified floor already exceeds the 30% red threshold."
   },
@@ -612,6 +613,28 @@
       "guarantee_payment_status": "contingent_not_paid",
       "disclosure_level": "aggregate",
       "exposure_basis": "gross_signed_legal_cap"
+    },
+    {
+      "id": "embo-seed-20261123",
+      "customer": "Embo",
+      "instrument": "equity",
+      "amount_usd_bn": null,
+      "signed_amount_usd_bn": null,
+      "status": "drawn",
+      "announcement_date": "2026-11-23",
+      "source_date": "2026-11-23",
+      "source_url": "https://embo.com/introducing-embo",
+      "accessed_at": "2026-11-29T23:01:54Z",
+      "notes": "Issuer says it raised a $110M seed round and names NVIDIA among participants, but NVIDIA's allocation is not disclosed. The whole-round amount is excluded from the numerator.",
+      "round_total_usd_bn": 0.11,
+      "supporting_sources": [
+        {
+          "url": "https://a16z.com/announcement/investing-in-embo/",
+          "source_date": "2026-11-23",
+          "accessed_at": "2026-11-29T23:01:54Z",
+          "supports": "Lead investor confirms the round and Embo investment; issuer supplies NVIDIA participation."
+        }
+      ]
     }
   ],
   "exclusions": [
