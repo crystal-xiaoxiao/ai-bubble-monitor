@@ -2,20 +2,20 @@
   "_meta": {
     "purpose": "GitHub Actions 每周六 13:23、周日 15:23 UTC 机械抓取的原始数据，供 routine 优先取用。routine 判定规则：_meta.fetched_at 距今 <3 天 且 对应 sources.*.status==\"ok\" 才可用；否则该指标按 INDICATORS.md 的备源链处理。partial = 数据可用但有缺口，须结合 error 字段人工判读。",
     "schema_version": 1,
-    "fetched_at": "2026-11-28T21:01:57.683Z",
-    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/46189404698"
+    "fetched_at": "2026-11-29T22:12:25.352Z",
+    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/46316403453"
   },
   "sources": {
     "insider_sell_buy": {
       "status": "ok",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "window": {
-        "start": "2026-10-29",
-        "end": "2026-11-28"
+        "start": "2026-10-30",
+        "end": "2026-11-29"
       },
-      "summary": "12 家 30 日（2026-10-29~2026-11-28）：卖出 $322.1M / 买入 $123.5M，比值 2.6x（Form 4 公开市场 S/P 口径，共 127 份）",
+      "summary": "12 家 30 日（2026-10-30~2026-11-29）：卖出 $322.1M / 买入 $123.5M，比值 2.6x（Form 4 公开市场 S/P 口径，共 127 份）",
       "data": {
-        "sell_usd": 322138855,
+        "sell_usd": 322115567,
         "buy_usd": 123544456,
         "ratio": 2.6,
         "zero_buy": false,
@@ -46,7 +46,7 @@
             "form4_count": 4
           },
           "GOOGL": {
-            "sell_usd": 113288,
+            "sell_usd": 90000,
             "buy_usd": 0,
             "form4_count": 10
           },
@@ -92,21 +92,17 @@
     },
     "token_volume": {
       "status": "ok",
-      "as_of": "2026-11-27",
-      "summary": "OpenRouter 官方 API：近 30 日 1032.9T tokens，前 30 日 748.3T，MoM +38%（全平台 top50+other 口径，数据截至 2026-11-27）",
+      "as_of": "2026-11-28",
+      "summary": "OpenRouter 官方 API：近 30 日 1036T tokens，前 30 日 756.4T，MoM +37%（全平台 top50+other 口径，数据截至 2026-11-28）",
       "data": {
-        "last30_tokens": 1032913763060546,
-        "prev30_tokens": 748272793259380,
-        "last30_tokens_t": 1032.9,
-        "prev30_tokens_t": 748.3,
-        "mom_pct": 38,
-        "last_data_date": "2026-11-27",
+        "last30_tokens": 1035971372674004,
+        "prev30_tokens": 756441175108898,
+        "last30_tokens_t": 1036,
+        "prev30_tokens_t": 756.4,
+        "mom_pct": 37,
+        "last_data_date": "2026-11-28",
         "days_covered": 70,
         "daily_tail": [
-          {
-            "date": "2026-11-21",
-            "tokens_t": 35.3
-          },
           {
             "date": "2026-11-22",
             "tokens_t": 31.8
@@ -130,6 +126,10 @@
           {
             "date": "2026-11-27",
             "tokens_t": 36.8
+          },
+          {
+            "date": "2026-11-28",
+            "tokens_t": 36.2
           }
         ]
       },
@@ -138,7 +138,7 @@
     },
     "top5_weight": {
       "status": "ok",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "summary": "前 5 单类权重合计 25.53%（AAPL 7.83 / MSFT 5.5 / NVDA 5.46 / AMZN 4.13 / GOOGL 2.61）；含 Alphabet 双类约 27.98%；top10 36.88%",
       "data": {
         "top5_single_class_pct": 25.53,
@@ -229,11 +229,11 @@
       "summary": "Epoch ECI SOTA Claude Fable 5.2 173.16（2026-11-09）；90 天增幅 8.53；过去一年季均增幅 5.0325",
       "data": {
         "basis": "Epoch ECI rolling maximum by model release date; historical cutoffs reconstructed from the same download",
-        "cutoff_date": "2026-11-28",
+        "cutoff_date": "2026-11-29",
         "baseline_cutoffs": {
-          "90d": "2026-08-30",
-          "180d": "2026-06-01",
-          "365d": "2025-11-28"
+          "90d": "2026-08-31",
+          "180d": "2026-06-02",
+          "365d": "2025-11-29"
         },
         "current_sota": {
           "model": "Claude Fable 5.2",
