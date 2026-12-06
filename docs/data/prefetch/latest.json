@@ -2,21 +2,21 @@
   "_meta": {
     "purpose": "GitHub Actions 每周六 13:23、周日 15:23 UTC 机械抓取的原始数据，供 routine 优先取用。routine 判定规则：_meta.fetched_at 距今 <3 天 且 对应 sources.*.status==\"ok\" 才可用；否则该指标按 INDICATORS.md 的备源链处理。partial = 数据可用但有缺口，须结合 error 字段人工判读。",
     "schema_version": 1,
-    "fetched_at": "2026-12-05T21:21:10.987Z",
-    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/47570598271"
+    "fetched_at": "2026-12-06T22:25:03.478Z",
+    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/47709892419"
   },
   "sources": {
     "insider_sell_buy": {
       "status": "ok",
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "window": {
-        "start": "2026-11-05",
-        "end": "2026-12-05"
+        "start": "2026-11-06",
+        "end": "2026-12-06"
       },
-      "summary": "12 家 30 日（2026-11-05~2026-12-05）：卖出 $329.5M / 买入 $123.5M，比值 2.7x（Form 4 公开市场 S/P 口径，共 130 份）",
+      "summary": "12 家 30 日（2026-11-06~2026-12-06）：卖出 $329.5M / 买入 $123.2M，比值 2.7x（Form 4 公开市场 S/P 口径，共 130 份）",
       "data": {
         "sell_usd": 329513608,
-        "buy_usd": 123472966,
+        "buy_usd": 123173086,
         "ratio": 2.7,
         "zero_buy": false,
         "form4_count": 130,
@@ -67,7 +67,7 @@
           },
           "TSM": {
             "sell_usd": 0,
-            "buy_usd": 1219447,
+            "buy_usd": 919567,
             "form4_count": 34
           },
           "MU": {
@@ -92,21 +92,17 @@
     },
     "token_volume": {
       "status": "ok",
-      "as_of": "2026-12-04",
-      "summary": "OpenRouter 官方 API：近 30 日 1086.5T tokens，前 30 日 788.2T，MoM +37.8%（全平台 top50+other 口径，数据截至 2026-12-04）",
+      "as_of": "2026-12-05",
+      "summary": "OpenRouter 官方 API：近 30 日 1081.7T tokens，前 30 日 796T，MoM +35.9%（全平台 top50+other 口径，数据截至 2026-12-05）",
       "data": {
-        "last30_tokens": 1086491173258866,
-        "prev30_tokens": 788200585497341,
-        "last30_tokens_t": 1086.5,
-        "prev30_tokens_t": 788.2,
-        "mom_pct": 37.8,
-        "last_data_date": "2026-12-04",
+        "last30_tokens": 1081696695964330,
+        "prev30_tokens": 796006205979402,
+        "last30_tokens_t": 1081.7,
+        "prev30_tokens_t": 796,
+        "mom_pct": 35.9,
+        "last_data_date": "2026-12-05",
         "days_covered": 70,
         "daily_tail": [
-          {
-            "date": "2026-11-28",
-            "tokens_t": 36.2
-          },
           {
             "date": "2026-11-29",
             "tokens_t": 38.2
@@ -130,6 +126,10 @@
           {
             "date": "2026-12-04",
             "tokens_t": 33.5
+          },
+          {
+            "date": "2026-12-05",
+            "tokens_t": 25.1
           }
         ]
       },
@@ -138,7 +138,7 @@
     },
     "top5_weight": {
       "status": "ok",
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "summary": "前 5 单类权重合计 24.44%（AAPL 7.55 / NVDA 5.03 / MSFT 5.02 / AMZN 4.13 / GOOGL 2.71）；含 Alphabet 双类约 26.97%；top10 35.99%",
       "data": {
         "top5_single_class_pct": 24.44,
@@ -229,11 +229,11 @@
       "summary": "Epoch ECI SOTA Claude Fable 5.2 172.87（2026-11-09）；90 天增幅 4；过去一年季均增幅 4.97",
       "data": {
         "basis": "Epoch ECI rolling maximum by model release date; historical cutoffs reconstructed from the same download",
-        "cutoff_date": "2026-12-05",
+        "cutoff_date": "2026-12-06",
         "baseline_cutoffs": {
-          "90d": "2026-09-06",
-          "180d": "2026-06-08",
-          "365d": "2025-12-05"
+          "90d": "2026-09-07",
+          "180d": "2026-06-09",
+          "365d": "2025-12-06"
         },
         "current_sota": {
           "model": "Claude Fable 5.2",
@@ -252,12 +252,12 @@
           "organization": "OpenAI"
         },
         "sota_180d_ago": {
-          "model": "GPT-5.5 Pro",
-          "eci": 162.69,
-          "eci_ci_low": 160.06,
-          "eci_ci_high": 165.56,
-          "date": "2026-04-23",
-          "organization": "OpenAI"
+          "model": "Claude Fable 5",
+          "eci": 163.93,
+          "eci_ci_low": 161.53,
+          "eci_ci_high": 166.54,
+          "date": "2026-06-09",
+          "organization": "Anthropic"
         },
         "sota_365d_ago": {
           "model": "Gemini 3 Pro",
@@ -268,7 +268,7 @@
           "organization": "Google DeepMind"
         },
         "gain_90d": 4,
-        "gain_previous_90d": 6.18,
+        "gain_previous_90d": 4.94,
         "gain_1y": 19.88,
         "avg_quarterly_gain_1y": 4.97,
         "gain_90d_to_quarterly_1y_ratio": 0.804829,
