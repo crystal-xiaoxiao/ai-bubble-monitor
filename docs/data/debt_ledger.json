@@ -7,15 +7,15 @@
   },
   "last_full_recon": "2026-11-22",
   "ms_anchor": {
-    "numerator_usd_b": 735.3044625,
+    "numerator_usd_b": 753.9394625,
     "numerator_range_usd_b": [
-      735.3044625,
+      753.9394625,
       782.0
     ],
-    "as_of": "2026-11-29",
-    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B. Adding only the 2026-11-23 Applied Digital $0.300B closed bridge facility and Proxity $0.0219B signed private bond gives a current strict floor >$735.3044625B. The $782B cross-check remains unchanged because no full reconciliation is due this week.",
+    "as_of": "2026-12-06",
+    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B; the 2026-11-29 increment added $0.3219B. This week adds four non-overlapping signed/priced/completed facilities totaling $18.635B: Amazon $13.0B, CoreWeave $4.347B, Core Scientific $1.125B and AtlasEdge $0.163B, giving a current strict floor >$753.9394625B. The $782B cross-check remains unchanged because no full reconciliation is due this week.",
     "offbs_spv_usd_b": 105,
-    "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资"
+    "offbs_spv_note": "COPY UNCHANGED FROM EXISTING LEDGER"
   },
   "capex_denominator_usd_b": 1000,
   "denominator_note": "2026E comprehensive global AI investment about $1.0T from Goldman Sachs' August scope-matched estimate: public and private companies, non-hyperscalers and non-US investment are included; 2022 baseline capex is subtracted and financial leases are excluded where possible. Gartner's November $1.563T AI-infrastructure-spending forecast uses a wider vendor-spending taxonomy and is retained only as a non-additive scope cross-check.",
@@ -369,7 +369,43 @@
       "status": "signed_facility",
       "source_url": "https://www.datacenterdynamics.com/en/news/frux-provides-20-million-euros-in-financing-for-the-proxity-campus-in-lisbon/",
       "note": "Frux Capital agreed nearly EUR20M/$21.9M through a two-year private bond, extendable one year, for Proxity's Loures campus. Arcano confirms the structure and phased draws; amount is a signed commitment rather than cash already drawn."
+    },
+    {
+      "date": "2026-11-23",
+      "borrower": "Core Scientific (data-center bridge)",
+      "instrument": "loan",
+      "amount_usd_b": 1.125,
+      "status": "closed_facility",
+      "source_url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001839341-26-000033/core-20261123.htm",
+      "note": "$1.125B senior-secured delayed-draw bridge signed/closed November 23 and first disclosed November 30 for data-center development; $925M was drawn at closing and $200M remains available subject to specified conditions. The ledger counts the signed facility ceiling and does not represent all $1.125B as cash drawn."
+    },
+    {
+      "date": "2026-12-01",
+      "borrower": "AtlasEdge (Vienna VIE001/VIE002)",
+      "instrument": "loan",
+      "amount_usd_b": 0.163,
+      "status": "closed_facility",
+      "source_url": "https://atlasedge.com/atlasedge-accelerate-vienna-expansion/",
+      "note": "Five-year EUR150M facility closed December 1 with KfW, Rabobank and UniCredit for Vienna data-center project costs, including VIE002 construction and VIE001 land/acquisition-cost refinancing; DCD contemporaneous conversion $163M."
+    },
+    {
+      "date": "2026-12-03",
+      "borrower": "CoreWeave Financing DDTL IV-V, LLC (Project Sapphire / Meta GPUs)",
+      "instrument": "loan",
+      "amount_usd_b": 4.347,
+      "status": "priced_funded_to_escrow",
+      "source_url": "https://manifest.news/stories/f68c11fb-aedd-422d-a8c0-fb28e50d8775",
+      "note": "Six-year investment-grade GPU-backed DDTL raised/priced December 3 at SOFR+300bp; exact principal $4.347B (company rounds to $4.3B), funded into escrow at closing with withdrawals subject to GPU/project conditions for the Meta-backed Dalton deployment. Do not describe as cash already drawn."
+    },
+    {
+      "date": "2026-12-04",
+      "borrower": "Amazon (2026 convertible notes)",
+      "instrument": "convertible",
+      "amount_usd_b": 13.0,
+      "status": "completed_offering",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm",
+      "note": "$13.0B aggregate principal of 0.75% convertible senior notes due 2030 completed December 4; estimated net proceeds $12.960B. The unexercised $2B initial-purchaser option is excluded."
     }
   ],
-  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the full-scope annual financing anchor. Total recorded amount $353.8124625B after the 2026-11-29 weekly increment."
+  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the full-scope annual financing anchor. Total recorded amount $372.4474625B after the 2026-12-06 weekly increment."
 }

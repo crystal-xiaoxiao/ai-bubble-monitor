@@ -318,6 +318,40 @@
       "is_forecast": false,
       "basis_confirmation_id": "anthropic-gross-cloud-sales-2026-10-09",
       "basis_classification": "retrospective_confirmation_of_company_reporting_method"
+    },
+    {
+      "id": "openai-2026-11-30-unspecified",
+      "company": "OpenAI",
+      "as_of": "2026-11-30",
+      "as_of_precision": "month_end",
+      "amount_usd_bn": 50,
+      "basis": "unspecified",
+      "reported_qualifier": "about",
+      "source_date": "2026-12-03",
+      "source_url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+      "accessed_at": "2026-12-06T23:05:46Z",
+      "source_type": "mainstream_media",
+      "raw_reading": {
+        "annualized_revenue_usd_bn": 50,
+        "period": "end of November 2026",
+        "metric_definition": "active subscription revenue plus annualization of recent product usage"
+      },
+      "notes": "WSJ attributed this retrospective reading to people familiar with the matter. The company did not confirm it, and gross/net accounting basis is not stated. Keep as unspecified and exclude from same-basis acceleration until the basis is established. TechCrunch's December 4 article relays the same WSJ report and is not an independent confirmation.",
+      "is_forecast": false,
+      "company_confirmed": false,
+      "additional_sources": [
+        {
+          "source_date": "2026-12-04",
+          "source_url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+          "accessed_at": "2026-12-06T23:05:46Z",
+          "source_type": "mainstream_media",
+          "raw_reading": {
+            "annualized_revenue_usd_bn": 50,
+            "period": "end of November 2026"
+          },
+          "notes": "Readable secondary report explicitly attributing the figure to WSJ; not independent corroboration."
+        }
+      ]
     }
   ],
   "basis_confirmations": [
