@@ -15,7 +15,7 @@
     "as_of": "2026-12-06",
     "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B; the 2026-11-29 increment added $0.3219B. This week adds four non-overlapping signed/priced/completed facilities totaling $18.635B: Amazon $13.0B, CoreWeave $4.347B, Core Scientific $1.125B and AtlasEdge $0.163B, giving a current strict floor >$753.9394625B. The $782B cross-check remains unchanged because no full reconciliation is due this week.",
     "offbs_spv_usd_b": 105,
-    "offbs_spv_note": "COPY UNCHANGED FROM EXISTING LEDGER"
+    "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资"
   },
   "capex_denominator_usd_b": 1000,
   "denominator_note": "2026E comprehensive global AI investment about $1.0T from Goldman Sachs' August scope-matched estimate: public and private companies, non-hyperscalers and non-US investment are included; 2022 baseline capex is subtracted and financial leases are excluded where possible. Gartner's November $1.563T AI-infrastructure-spending forecast uses a wider vendor-spending taxonomy and is retained only as a non-additive scope cross-check.",

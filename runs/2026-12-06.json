@@ -16,7 +16,7 @@
     "docs/data/nvda_commitments.json": "740fbd57d81532352f63d7a395105d547b050bf8ee861f818e935af1f5dcf992",
     "docs/data/arr_ledger.json": "b125ee172ede2725de03bc1cda766d2a27c6e95a3a8fdf0647628a5e7592f6a6"
   },
-  "bundle_sha256": "ef77673c8ec9b1f7e5607fbf4246b204d0b60275c885808c02bf88bc00ee95a6",
+  "bundle_sha256": "828a19a70a0d7cb82f6b6ef4c7eef2ae2785ac7c6d3bfb9e048fce7014a312ab",
   "stale_ids": [],
   "freshness_counts": {
     "new": 19,
