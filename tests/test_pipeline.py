@@ -326,6 +326,46 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(p.scheduled_cycle(datetime(2026, 10, 11, 22, 59, tzinfo=timezone.utc)), "2026-10-04")
         self.assertEqual(p.scheduled_cycle(datetime(2026, 10, 12, 1, tzinfo=timezone.utc)), "2026-10-11")
 
+    def test_early_prepare_waits_then_checks_the_new_cycle(self):
+        self.old.update(as_of_date="2026-12-06", issue_number=36)
+        (self.root / "docs/data/latest.json").write_bytes(p.encoded(self.old))
+        clock = p.timestamp("2026-12-13T22:56:27Z")
+        self.assertFalse(p.prepare(self.root, clock)["ready"])
+        result = self.root / "context.json"
+        argv = ["pipeline.py", "--root", str(self.root), "prepare", "--out", str(result)]
+
+        def wait(seconds):
+            nonlocal clock
+            self.assertGreater(seconds, 0)
+            self.assertLessEqual(seconds, 45)
+            clock += timedelta(seconds=seconds)
+
+        with patch.object(p, "now", side_effect=lambda: clock), patch.object(p.time, "sleep", wait), \
+                patch.object(p.sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            p.main()
+            ctx = p.read(result)
+            self.assertTrue(ctx["ready"])
+            self.assertEqual(ctx["cycle"], "2026-12-13")
+            self.assertEqual(ctx["prepared_at"], "2026-12-13T23:00:00Z")
+            # A concurrent publication is still caught, even at the cutoff.
+            (self.root / "runs").mkdir()
+            (self.root / "runs/2026-12-13.json").write_bytes(p.encoded({"status": "validated_release"}))
+            p.main()
+            self.assertEqual(p.read(result)["reason"], "cycle_already_processed")
+
+    def test_auto_prepare_does_not_wait_outside_early_window(self):
+        for t in ("2026-12-13T22:44:59Z", "2026-12-13T23:00:00Z", "2026-12-14T03:00:00Z"):
+            at = p.timestamp(t)
+            with patch.object(p, "now", return_value=at), patch.object(p.time, "sleep", side_effect=AssertionError):
+                self.assertEqual(p.automatic_prepare_time(), at)
+
+    def test_auto_prepare_clock_stall_is_not_a_duplicate(self):
+        with patch.object(p, "now", return_value=p.timestamp("2026-12-13T22:45:00Z")), \
+                patch.object(p.time, "monotonic", side_effect=[0, 900]), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(p.GateError, "cycle boundary not reached"):
+                p.automatic_prepare_time()
+
     def test_hysteresis_requires_two_lower_base_periods(self):
         specs, hist = p.definitions(self.root)
         indicators = copy.deepcopy(self.old["indicators"])

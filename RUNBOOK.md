@@ -22,7 +22,7 @@
 ## Work 正常执行
 
 1. 获取远端 `main` 最新完整仓库，在独立工作目录执行。确认可以运行 Python 3，并可通过当前授权方式写 GitHub。读取 AGENTS、研究规范、指标定义、上期数据、债务/已签NVDA承诺/实际ARR台账、原始台账、prefetch。
-2. `python3 scripts/pipeline.py prepare` 生成 `.run/context.json`。调度周期是最近已到达的周日 23:00 UTC 对应日期；输出日期取本轮开始的 UTC 日期，数据自身 `as_of` 保留真实日期。`ready=false` 时不再研究/发布。脚本也会阻止未处理 outbox 与历史快照覆盖。
+2. `python3 scripts/pipeline.py prepare` 生成 `.run/context.json`。调度周期是最近已到达的周日 23:00 UTC 对应日期；输出日期取实际准备时的 UTC 日期，数据自身 `as_of` 保留真实日期。常规命令若于周日 22:45 至 23:00 UTC 之前提前启动，会每次最多等待 45 秒并重读时钟，直到 23:00 UTC 再判定周期和去重。等待时保持同一进程；15 分钟仍未到点则报错，不判成上期已完成。显式 `--cycle` 或 `--retry-failed` 不等待。`ready=false` 时不再研究/发布。脚本也会阻止未处理 outbox 与历史快照覆盖。
 3. 本轮证据写 `.run/bundle.json`。禁止拿旧新闻/上期值假装本轮抓到数据。模型填指标、证据、双语分析、债务台账与 WoW，脚本负责数值阈值校验、汇总、历史相似度、滞回、同值警告、快照和 outbox 组装。
 4. `python3 scripts/pipeline.py score --bundle .run/bundle.json` 使用 prepare 的 `.run/context.json`；自定义上下文路径时加 `--context`，评分与 build 必须使用同一周期和准备日期。在得到确定性结果后写双语判读。定性状态、来源真实性、原始读数口径、ECI/SOTA 比较和分析质量仍必须逐项人工式研究检查；程序不替代研究判断。
 5. `python3 scripts/pipeline.py build --bundle .run/bundle.json` 仅生成 `.run/release/`，不直接覆盖线上数据。

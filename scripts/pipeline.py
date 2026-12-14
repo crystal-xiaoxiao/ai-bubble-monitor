@@ -8,6 +8,7 @@ import math
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -420,11 +421,31 @@ def definitions(root):
     return result, historical
 
 
-def scheduled_cycle(at):
+def scheduled_boundary(at):
     sunday = (at - timedelta(days=(at.weekday() + 1) % 7)).replace(hour=23, minute=0, second=0, microsecond=0)
     if at < sunday:
         sunday -= timedelta(days=7)
-    return sunday.date().isoformat()
+    return sunday
+
+
+def scheduled_cycle(at):
+    return scheduled_boundary(at).date().isoformat()
+
+
+def automatic_prepare_time():
+    """Hold early CLI starts until the actual UTC cutoff, never advance the clock."""
+    at = now()
+    cutoff = scheduled_boundary(at) + timedelta(days=7)
+    if cutoff - at > timedelta(minutes=15):
+        return at
+    print(f"Early start: waiting until {iso(cutoff)} before prepare", file=sys.stderr, flush=True)
+    deadline = time.monotonic() + 15 * 60
+    while at < cutoff:
+        delay = min(45, (cutoff - at).total_seconds(), deadline - time.monotonic())
+        need(delay > 0, "UTC cycle boundary not reached within 15 minutes; check clock before retrying")
+        time.sleep(delay)
+        at = now()
+    return at
 
 
 def prefetch_source(root, config, key, at):
@@ -1031,7 +1052,8 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     if args.command == "prepare":
-        output = prepare(root, now(), args.cycle, args.retry_failed)
+        at = now() if args.cycle is not None or args.retry_failed else automatic_prepare_time()
+        output = prepare(root, at, args.cycle, args.retry_failed)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_bytes(encoded(output))
     elif args.command == "score":
