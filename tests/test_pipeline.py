@@ -17,26 +17,60 @@ p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
 
 
+def seed_weekly_data(root):
+    """Use the archived pre-switch scores, never the rolling state on main."""
+    data = root / "docs/data"
+    (data / "prefetch").mkdir(parents=True)
+    shutil.copyfile(REPO / "docs/data/snapshots/2026-09-27.json", data / "latest.json")
+    # 56% in issue 27; seven days overdue by the Oct 11 test cycle.
+    debt = {
+        "last_full_recon": "2026-09-06", "capex_denominator_usd_b": 1000,
+        "ms_anchor": {"as_of": "2026-09-27", "numerator_usd_b": 560, "source": "Synthetic"},
+        "deals": [{"borrower": "Synthetic", "date": "2026-09-24", "amount_usd_b": 1,
+                   "source_url": "https://example.test/debt"}],
+    }
+    (data / "debt_ledger.json").write_bytes(p.encoded(debt))
+
+    sources = {
+        "insider_sell_buy": {"sell_usd": 99, "buy_usd": 1, "ratio": 99},
+        "token_volume": {"last30_tokens": 1742, "prev30_tokens": 1000, "mom_pct": 74.2},
+        "top5_weight": {"top5_single_class_pct": 27.86},
+        "hy_oas": {"oas_bps": 280},
+    }
+    cache = {
+        "_meta": {"fetched_at": "2026-09-27T12:00:00Z"},
+        "sources": {key: {"status": "ok", "as_of": "2026-09-25", "data": raw}
+                    for key, raw in sources.items()},
+    }
+    (data / "prefetch/latest.json").write_bytes(p.encoded(cache))
+
+    # Seed a full window of distinguishable weeks to test eviction on append.
+    readings = {
+        "cape": {"cape": 41.48}, "nvda_fpe": {"forward_pe": 18.68},
+        "breadth_50d": {"s5fi_close": 26.44}, "gpu_rental_price": {"h100_usd_hr": 3.25},
+        "debt_capex_ratio": {"ratio_pct": 56}, "token_volume_mom": sources["token_volume"],
+        "top5_weight": sources["top5_weight"], "hy_oas": sources["hy_oas"],
+        "insider_sell_buy": sources["insider_sell_buy"],
+    }
+    end = datetime(2026, 9, 27).date()
+    history = {key: [{"date": (end - timedelta(weeks=w)).isoformat(), "raw": raw}
+                     for w in reversed(range(26))] for key, raw in readings.items()}
+    (data / "raw_history.json").write_bytes(p.encoded(history))
+
+
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         for name in p.INPUTS:
-            if not (REPO / name).exists():
+            if name.startswith("docs/data/"):
                 continue
             dest = self.root / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / name, dest)
+        seed_weekly_data(self.root)
         self.at = datetime(2026, 10, 11, 23, 10, tzinfo=timezone.utc)
-        # A deliberately historical, synthetic baseline makes these legacy gates
-        # independent of whichever real issue is currently committed in main.
-        baseline = p.read(self.root / "docs/data/latest.json")
-        baseline.update(issue_number=27, as_of_date="2026-09-27")
-        for item in baseline["indicators"]:
-            if item["as_of"] > self.at.date().isoformat():
-                item["as_of"] = self.at.date().isoformat()
-        (self.root / "docs/data/latest.json").write_bytes(p.encoded(baseline))
         self.head = patch.object(p, "head", return_value="a" * 40)
         self.head.start()
         self.addCleanup(self.head.stop)
@@ -57,9 +91,6 @@ class PipelineTests(unittest.TestCase):
             key = item["id"]
             raw = copy.deepcopy(self.history.get(key, [{"raw": {"synthetic_observation": "test only"}}])[-1]["raw"])
             raw.pop("fetch_failed", None)
-            for group in self.config["static_core_keys"].get(key, []):
-                if not any(k in raw and p.numeric(raw[k]) for k in group):
-                    raw[group[0]] = item["value"] if p.numeric(item["value"]) else 3.25
             item["stale"] = idx < stale_count
             if not item["stale"] and specs[key]["cadence"] == "scan":
                 item["as_of"] = self.context["as_of_date"]
@@ -315,6 +346,15 @@ class PipelineTests(unittest.TestCase):
         b["debt_review"]["full_reconciliation"] = False
         with self.assertRaisesRegex(p.GateError, "Cannot advance unreconciled date"):
             p.build(self.root, b, self.context, self.at)
+
+    def test_future_prior_reconciliation_blocks_even_a_new_full_review(self):
+        path = self.root / "docs/data/debt_ledger.json"
+        prior = p.read(path)
+        prior["last_full_recon"] = (self.at.date() + timedelta(days=1)).isoformat()
+        path.write_bytes(p.encoded(prior))
+        self.context = p.prepare(self.root, self.at)
+        with self.assertRaisesRegex(p.GateError, "Future debt reconciliation date"):
+            p.build(self.root, self.bundle(), self.context, self.at)
 
     def test_numeric_threshold_mismatch_is_blocked(self):
         b = self.bundle()

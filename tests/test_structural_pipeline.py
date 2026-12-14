@@ -8,11 +8,40 @@ import test_pipeline as legacy
 p = legacy.p
 
 
+def arr_fixture():
+    """Closed October test series; later disclosures must not shift its endpoints."""
+    source = {'source_url': 'https://example.test/arr', 'source_type': 'company',
+              'accessed_at': '2026-10-10T12:00:00Z'}
+    confirmations = [
+        {**source, 'id': f'{company.lower()}-{basis}-cloud-sales-2026-10-09',
+         'company': company, 'basis': basis, 'source_date': '2026-10-09',
+         'reading': f'Synthetic {basis} reporting', 'application': 'Historical series'}
+        for company, basis in [('Anthropic', 'gross'), ('OpenAI', 'net')]
+    ]
+    points = []
+    for company, date, amount, basis in [
+            ('Anthropic', '2025-12-31', 9, 'gross'),
+            ('Anthropic', '2026-04-06', 30, 'gross'),
+            ('Anthropic', '2026-07-31', 65, 'gross'),
+            ('OpenAI', '2026-03-31', 25, 'unspecified'),
+            ('OpenAI', '2026-06-30', 35, 'unspecified'),
+            ('OpenAI', '2026-09-30', 50, 'net')]:
+        point = {**source, 'id': f'{company.lower()}-{date}-{basis}', 'company': company,
+                 'as_of': date, 'source_date': date, 'as_of_precision': 'day',
+                 'amount_usd_bn': amount, 'basis': basis, 'reported_qualifier': 'about',
+                 'is_forecast': False, 'raw_reading': f'About ${amount}B', 'notes': 'Synthetic ARR'}
+        if basis != 'unspecified':
+            point['basis_confirmation_id'] = f'{company.lower()}-{basis}-cloud-sales-2026-10-09'
+        points.append(point)
+    return {'schema_version': 1, 'observations': points, 'basis_confirmations': confirmations}
+
+
 class StructuralPipelineTests(TestCase):
     def setUp(self):
         legacy.PipelineTests.setUp(self)
         self.at = datetime(2026, 10, 18, 23, 10, tzinfo=timezone.utc)
         (self.root / 'docs/data/nvda_commitments.json').write_bytes(p.encoded(self.nvda_fixture()))
+        (self.root / 'docs/data/arr_ledger.json').write_bytes(p.encoded(arr_fixture()))
         self.context = p.prepare(self.root, self.at)
 
     def nvda_fixture(self):
@@ -149,6 +178,17 @@ class StructuralPipelineTests(TestCase):
         ledger['observations'][0]['is_forecast']=True
         with self.assertRaisesRegex(p.GateError,'forecasts'):
             p.arr_calculations(ledger,self.context['as_of_date'])
+
+    def test_arr_prior_observation_disclosed_after_the_run_is_blocked(self):
+        b = self.bundle()
+        ledger = p.read(self.root / 'docs/data/arr_ledger.json')
+        point = copy.deepcopy(ledger['observations'][-1])
+        point.update(id='openai-delayed-disclosure', as_of='2026-10-17',
+                     source_date='2026-10-19', accessed_at='2026-10-19T12:00:00Z')
+        ledger['observations'].append(point)
+        b['arr_ledger'] = ledger
+        with self.assertRaisesRegex(p.GateError, 'ARR openai-delayed-disclosure: valid nonfuture source date'):
+            p.build(self.root, b, self.context, self.at)
 
     def test_basis_confirmation_cannot_be_removed_or_company_mismatched(self):
         b=self.bundle()
