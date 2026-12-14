@@ -1,0 +1,2377 @@
+{
+  "schema_version": 1,
+  "cycle": "2026-12-13",
+  "attempt": 1,
+  "prepared_at": "2026-12-14T16:01:07Z",
+  "base_commit": "10640fdb4564edd19cc89c3170406b6c718dcb94",
+  "inputs": {
+    "INDICATORS.md": "2592f6068d06e563f699042cfeb3eaf879b5a010db0aabce450b204b8200ba72",
+    "ROUTINE_PROMPT.md": "5347ca5448c95616cf2c3fa66d8a8326bbe38a8505111f03484e73e46d78fa64",
+    "automation/task.json": "f53e4cd60f6e4f36d8d6b91d65414ff0eba5a14da2d521fd01c370e2aaf23a08",
+    "scripts/pipeline.py": "dc1ccbae0896a4a64286ed7d7104bfeaea9fda25caa8676693cfba64f6e1be1e",
+    "docs/data/latest.json": "50f4258d5119a92071300eb149fb6c6777b81996475f6423c50119e005c38495",
+    "docs/data/debt_ledger.json": "af631c840fdbf7b20894c15b73a1d7411f0374c901da5e4d21f27812f10c7073",
+    "docs/data/raw_history.json": "755ea4c6c1275f53e243d64699222af3018b2dda89f5980ee1e2bdbeb5c4f375",
+    "docs/data/prefetch/latest.json": "34a9ab0ce0227c6eb6b847c00a2e662f69da0853588776d2b475172af3a6e755",
+    "docs/data/nvda_commitments.json": "f7edaee0968669611be95084395e01a8a1efa9b56852b256c00d4906694d65cb",
+    "docs/data/arr_ledger.json": "baac441f3dbb9ad8596e400765f1aefb0ea90313c9844999b68333e9f2da0382"
+  },
+  "bundle_sha256": "1e22d39db77cf423ed9acabde04bc809b9195231f4610f494274b8b69cb7f44b",
+  "stale_ids": [],
+  "freshness_counts": {
+    "new": 17,
+    "current": 8,
+    "stale": 0
+  },
+  "evidence": {
+    "cape": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:01:43Z",
+      "urls": [
+        "https://cdes.com/dashboards/shiller-pe"
+      ],
+      "raw": {
+        "cape": 36.75,
+        "sp500": 7101.38,
+        "observation_time": "2026-12-14T10:42:00-05:00",
+        "observation_type": "delayed intraday estimate",
+        "prior_actual": 37.77,
+        "change_pct": -2.7006,
+        "primary_source_status": "Multpl unavailable",
+        "secondary_monthly_shiller_value": 38.33,
+        "secondary_month": "2026-12",
+        "this_run_source_audit": [
+          {
+            "url": "https://cdes.com/dashboards/shiller-pe",
+            "checked_at": "2026-12-14T16:01:43Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "Multpl未能读取，沿用同一备源。12月14日美东10:42，标普7101.38点对应CAPE估算36.75倍，上期37.77倍。12月月度值38.33不作盘中读数。",
+      "attempted_urls": [
+        "https://www.multpl.com/shiller-pe"
+      ]
+    },
+    "top5_weight": {
+      "kind": "prefetch",
+      "checked_at": "2026-12-14T16:19:34Z",
+      "urls": [
+        "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json"
+      ],
+      "raw": {
+        "top5_single_class_pct": 24.46,
+        "top5_with_dual_class_pct": 24.46,
+        "top10_pct": 36.2,
+        "constituents": [
+          {
+            "symbol": "AAPL",
+            "weight_pct": 7.65
+          },
+          {
+            "symbol": "MSFT",
+            "weight_pct": 5.08
+          },
+          {
+            "symbol": "NVDA",
+            "weight_pct": 4.76
+          },
+          {
+            "symbol": "AMZN",
+            "weight_pct": 4.24
+          },
+          {
+            "symbol": "META",
+            "weight_pct": 2.73
+          },
+          {
+            "symbol": "GOOGL",
+            "weight_pct": 2.64
+          },
+          {
+            "symbol": "AVGO",
+            "weight_pct": 2.6
+          },
+          {
+            "symbol": "GOOG",
+            "weight_pct": 2.46
+          },
+          {
+            "symbol": "TSLA",
+            "weight_pct": 2.14
+          },
+          {
+            "symbol": "LLY",
+            "weight_pct": 1.9
+          }
+        ],
+        "prefetch_fetched_at": "2026-12-14T05:46:41.526Z",
+        "prefetch_workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/49221870353",
+        "upstream_source": "https://www.slickcharts.com/sp500",
+        "this_run_source_audit": [
+          {
+            "url": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+            "checked_at": "2026-12-14T16:19:34Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "12月14日，苹果7.65%、微软5.08%、英伟达4.76%、亚马逊4.24%、Meta 2.73%，前五单类权重由24.44%微升至24.46%。前十合计36.2%。"
+    },
+    "nvda_fpe": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:01:17Z",
+      "urls": [
+        "https://stockanalysis.com/stocks/nvda/statistics/"
+      ],
+      "raw": {
+        "forward_pe": 8.87,
+        "trailing_pe": 13.75,
+        "observation_time": "2026-12-14T10:36:00-05:00",
+        "prior_forward_pe": 9.59,
+        "change_pct": -7.5078,
+        "this_run_source_audit": [
+          {
+            "url": "https://stockanalysis.com/stocks/nvda/statistics/",
+            "checked_at": "2026-12-14T16:01:17Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "英伟达12月14日美东10:36的前瞻市盈率为8.87倍，较12月4日9.59倍下降7.5%。滚动市盈率13.75倍，未混用。"
+    },
+    "private_secondary_marks": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:06:00Z",
+      "urls": [
+        "https://stockanalysis.com/private/openai/valuation/",
+        "https://stockanalysis.com/private/openai/",
+        "https://stockanalysis.com/stocks/ant/market-cap/",
+        "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12"
+      ],
+      "raw": {
+        "basis": "OpenAI Clarity private mark; Anthropic public IPO price discovery after private-series exit",
+        "basis_transition": false,
+        "anthropic": {
+          "series_status": "public_after_ipo",
+          "intraday_usd": 126.8,
+          "at": "2026-12-14T10:46:00-05:00",
+          "market_cap_usd_t": 1.73,
+          "ipo_price_usd": 83,
+          "ipo_priced_market_cap_usd_t": 1.1,
+          "market_cap_premium_pct": 57.2727,
+          "share_price_premium_pct": 52.7711,
+          "prior_close_usd": 126
+        },
+        "openai": {
+          "mark_usd": 999.24,
+          "prior_mark_usd": 959.97,
+          "private_implied_usd_b": 1307.7,
+          "round_usd_b": 1250,
+          "round_date": "2026-11-06",
+          "premium_pct": 4.616,
+          "prior_premium_pct": 0.5,
+          "reported_sell_to_buy_interest_approx": 30,
+          "qualification": "Caplight indications, not realized transactions."
+        },
+        "this_run_source_audit": [
+          {
+            "url": "https://stockanalysis.com/private/openai/valuation/",
+            "checked_at": "2026-12-14T16:01:43Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://stockanalysis.com/private/openai/",
+            "checked_at": "2026-12-14T16:01:17Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://stockanalysis.com/stocks/ant/market-cap/",
+            "checked_at": "2026-12-14T16:01:43Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12",
+            "checked_at": "2026-12-14T16:06:00Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "12月14日Clarity给出OpenAI每股999.24美元，隐含1.3077万亿美元，较11月融资价溢价4.62%，上期0.50%。Caplight卖买意向约30比1，卖压未消。Anthropic已上市，盘中市值1.73万亿美元，较发行市值高约57.27%，仅作公开市场参照。"
+    },
+    "hyperscaler_capex_yoy": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:03:53Z",
+      "urls": [
+        "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+        "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      ],
+      "raw": {
+        "basis": "Mag4 aligned calendar-Q3 actuals: operating cash flow minus gross cash purchases/additions of PP&E; excludes finance-lease principal/assets and asset-sale/incentive offsets.",
+        "components": [
+          {
+            "name": "MSFT",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "FY27Q1",
+            "release_date": "2026-10-28",
+            "ocf_2026_usd_m": 58000,
+            "ocf_2025_usd_m": 45057,
+            "cash_ppe_2026_usd_m": 39367,
+            "cash_ppe_2025_usd_m": 19394,
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+            "fcf_2026_usd_m": 18633,
+            "fcf_2025_usd_m": 25663
+          },
+          {
+            "name": "META",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "Q3 2026",
+            "release_date": "2026-10-21",
+            "ocf_2026_usd_m": 32786,
+            "ocf_2025_usd_m": 29999,
+            "cash_ppe_2026_usd_m": 33942,
+            "cash_ppe_2025_usd_m": 18829,
+            "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+            "fcf_2026_usd_m": -1156,
+            "fcf_2025_usd_m": 11170
+          },
+          {
+            "name": "GOOGL",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "Q3 2026",
+            "release_date": "2026-10-28",
+            "ocf_2026_usd_m": 42290,
+            "ocf_2025_usd_m": 48414,
+            "cash_ppe_2026_usd_m": 51355,
+            "cash_ppe_2025_usd_m": 23953,
+            "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+            "fcf_2026_usd_m": -9065,
+            "fcf_2025_usd_m": 24461
+          },
+          {
+            "name": "AMZN",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "Q3 2026",
+            "release_date": "2026-10-29",
+            "ocf_2026_usd_m": 42422,
+            "ocf_2025_usd_m": 35525,
+            "cash_ppe_2026_usd_m": 77259,
+            "cash_ppe_2025_usd_m": 35095,
+            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "fcf_2026_usd_m": -34837,
+            "fcf_2025_usd_m": 430
+          }
+        ],
+        "reporting_period_end": "2026-09-30",
+        "current_aggregate_usd_m": 201923,
+        "prior_year_aggregate_usd_m": 97271,
+        "yoy_pct": 107.5881,
+        "cross_check": "Alphabet Q3 call rounds operating cash flow to $42.3B and investment to $51.4B; exact matched cash line items retained.",
+        "latest_release_date": "2026-10-29",
+        "next_expected": "下一轮四家公司同季财报日期尚未全部公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+            "checked_at": "2026-12-14T16:02:09Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "截至9月季，微软、Meta、Alphabet、亚马逊现金购建固定资产合计2019.23亿美元，去年同期972.71亿美元，同比增加107.59%。财报复核未见更新的完整同季组合。剔除融资租赁，不能与全年全口径分母直接相比。",
+      "calculation": {
+        "current": 201923,
+        "previous": 97271,
+        "operator": "change_pct"
+      }
+    },
+    "mag4_fcf_yoy": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:03:53Z",
+      "urls": [
+        "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+        "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      ],
+      "raw": {
+        "basis": "Mag4 aligned calendar-Q3 actuals: operating cash flow minus gross cash purchases/additions of PP&E; excludes finance-lease principal/assets and asset-sale/incentive offsets.",
+        "components": [
+          {
+            "name": "MSFT",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "FY27Q1",
+            "release_date": "2026-10-28",
+            "ocf_2026_usd_m": 58000,
+            "ocf_2025_usd_m": 45057,
+            "cash_ppe_2026_usd_m": 39367,
+            "cash_ppe_2025_usd_m": 19394,
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+            "fcf_2026_usd_m": 18633,
+            "fcf_2025_usd_m": 25663
+          },
+          {
+            "name": "META",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "Q3 2026",
+            "release_date": "2026-10-21",
+            "ocf_2026_usd_m": 32786,
+            "ocf_2025_usd_m": 29999,
+            "cash_ppe_2026_usd_m": 33942,
+            "cash_ppe_2025_usd_m": 18829,
+            "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+            "fcf_2026_usd_m": -1156,
+            "fcf_2025_usd_m": 11170
+          },
+          {
+            "name": "GOOGL",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "Q3 2026",
+            "release_date": "2026-10-28",
+            "ocf_2026_usd_m": 42290,
+            "ocf_2025_usd_m": 48414,
+            "cash_ppe_2026_usd_m": 51355,
+            "cash_ppe_2025_usd_m": 23953,
+            "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+            "fcf_2026_usd_m": -9065,
+            "fcf_2025_usd_m": 24461
+          },
+          {
+            "name": "AMZN",
+            "reporting_period_end": "2026-09-30",
+            "fiscal_period": "Q3 2026",
+            "release_date": "2026-10-29",
+            "ocf_2026_usd_m": 42422,
+            "ocf_2025_usd_m": 35525,
+            "cash_ppe_2026_usd_m": 77259,
+            "cash_ppe_2025_usd_m": 35095,
+            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "fcf_2026_usd_m": -34837,
+            "fcf_2025_usd_m": 430
+          }
+        ],
+        "reporting_period_end": "2026-09-30",
+        "current_aggregate_usd_m": -26425,
+        "prior_year_aggregate_usd_m": 61724,
+        "yoy_pct": -142.8115,
+        "cross_check": "Alphabet Q3 call rounds operating cash flow to $42.3B and investment to $51.4B; exact matched cash line items retained.",
+        "current_aggregate_fcf_usd_m": -26425,
+        "prior_year_aggregate_fcf_usd_m": 61724,
+        "latest_release_date": "2026-10-29",
+        "next_expected": "下一轮四家公司同季财报日期尚未全部公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+            "checked_at": "2026-12-14T16:02:09Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "截至9月季，四家公司经营现金流减现金购建固定资产为负264.25亿美元，去年同期正617.24亿美元。同比下降142.81%表示跨过零点；微软仍为正，另外三家为负。",
+      "calculation": {
+        "current": -26425,
+        "previous": 61724,
+        "operator": "change_pct"
+      }
+    },
+    "vc_ai_share": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:04:50Z",
+      "urls": [
+        "https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/",
+        "https://news.crunchbase.com/venture/november-2026-global-startup-funding-anthropic-ipo-numbers/"
+      ],
+      "raw": {
+        "basis": "crunchbase_global_quarterly",
+        "period": "2026-Q3",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "ai_funding_usd_b": 102,
+        "total_funding_usd_b": 159,
+        "geography": "global",
+        "calculated_share_pct": 64.1509,
+        "excluded": "Monthly November funding is not a finished global quarter.",
+        "latest_release_date": "2026-10-05",
+        "next_expected": "下一季度全球融资报告日期尚未公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://news.crunchbase.com/venture/november-2026-global-startup-funding-anthropic-ipo-numbers/",
+            "checked_at": "2026-12-14T16:04:50Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "Crunchbase三季度全球融资1590亿美元中，AI占1020亿美元，约64.2%。11月月报不能替代季度分母，四季度尚未结束。"
+    },
+    "nvda_invest_revenue": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:06:33Z",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "https://stockanalysis.com/stocks/nvda/revenue/",
+        "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
+        "https://www.startupsraised.com/investors/nvidia",
+        "https://www.blueorigin.com/ja-JP/news/blue-origin-raises-more-than-10-billion-in-series-a",
+        "https://lambda.com/investors"
+      ],
+      "raw": {
+        "basis": "signed_customer_financing_including_guarantees",
+        "numerator_signed_usd_bn": 174.052399,
+        "ltm_revenue_usd_bn": 361.807,
+        "ltm_period_end": "2026-10-25",
+        "ratio_pct": 48.106421,
+        "ratio_is_lower_bound": true,
+        "latest_identified_signed_change_date": "2026-12-03",
+        "latest_quantified_signed_change_date": "2026-10-25",
+        "new_entry_ids": [],
+        "guarantee_caps_usd_bn": [
+          3.5,
+          105,
+          9.5
+        ],
+        "total_guarantees_usd_bn": 118,
+        "ltm_components": [
+          {
+            "fiscal_period": "FY2026 Q4",
+            "period_end": "2026-01-25",
+            "revenue_usd_bn": 68.127,
+            "source_date": "2026-02-25",
+            "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
+            "accessed_at": "2026-10-12T10:39:19.188Z"
+          },
+          {
+            "fiscal_period": "FY2027 Q1",
+            "period_end": "2026-04-26",
+            "revenue_usd_bn": 81.615,
+            "source_date": "2026-05-20",
+            "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx",
+            "accessed_at": "2026-10-12T10:39:19.188Z"
+          },
+          {
+            "fiscal_period": "FY2027 Q2",
+            "period_end": "2026-07-26",
+            "revenue_usd_bn": 96.221,
+            "source_date": "2026-08-26",
+            "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
+            "accessed_at": "2026-10-12T10:39:19.188Z"
+          },
+          {
+            "fiscal_period": "FY2027 Q3",
+            "period_end": "2026-10-25",
+            "revenue_usd_bn": 115.844,
+            "source_date": "2026-11-17",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+            "accessed_at": "2026-11-22T23:07:27Z"
+          }
+        ],
+        "queries": [
+          "\"Blue Origin\" Nvidia chips purchased GPUs Project Sunrise B300 customer Blackwell graphics processing Blue Origin December 2026 before:2026-12-15",
+          "site:blueorigin.com NVIDIA GPUs radiation AI space data center Project Sunrise hardware",
+          "\"Lambda\" Series E 2026 \"Nvidia\" December 2 after:2026-11-15 before:2026-12-15 debt"
+        ],
+        "filing_notes": "Dec 9 10-Q corroborates $118B caps already recorded; not cash. Aggregate $11B invested or committed since quarter-end through Dec 7 is not a separate disaggregated customer transaction.",
+        "excluded": [
+          "Blue Origin Dec 7 round: participation confirmed, individual size and customer link not established.",
+          "No corroborated new Lambda Series E allocation."
+        ],
+        "latest_release_date": "2026-12-09",
+        "next_expected": "尚未公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+            "checked_at": "2026-12-14T16:02:09Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.startupsraised.com/investors/nvidia",
+            "checked_at": "2026-12-14T16:06:00Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.blueorigin.com/ja-JP/news/blue-origin-raises-more-than-10-billion-in-series-a",
+            "checked_at": "2026-12-14T16:06:32Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://lambda.com/investors",
+            "checked_at": "2026-12-14T16:06:33Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "截至12月3日可核实的已签承诺下限为1740.524亿美元，除以截至10月25日四季收入3618.07亿美元为48.11%。12月9日季报确认的1180亿美元担保上限已入账，未当作现金支出。若干参投金额未披露，未把整轮金额或季度后投资合计重复计入。"
+    },
+    "breadth_50d": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:01:17Z",
+      "urls": [
+        "https://www.investing.com/indices/s-p-500-stocks-above-50-day-average-historical-data"
+      ],
+      "raw": {
+        "pct_above_50d": 40.35,
+        "s5fi_close": 40.35,
+        "open_pct": 43.53,
+        "high_pct": 46.52,
+        "low_pct": 40.35,
+        "observation_close": "2026-12-11",
+        "prior_actual": 64.07,
+        "change_pp": -23.72,
+        "change_pct": -37.022,
+        "dec9": 57.08,
+        "dec10": 41.31,
+        "this_run_source_audit": [
+          {
+            "url": "https://www.investing.com/indices/s-p-500-stocks-above-50-day-average-historical-data",
+            "checked_at": "2026-12-14T16:01:17Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "12月11日收盘，标普成分股中40.35%站在50日均线上方，较12月4日64.07%下降23.72个百分点。12月9日为57.08%，10日41.31%。距40%红线还有0.35个百分点。"
+    },
+    "insider_sell_buy": {
+      "kind": "prefetch",
+      "checked_at": "2026-12-14T16:19:34Z",
+      "urls": [
+        "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json"
+      ],
+      "raw": {
+        "sell_usd": 251061748,
+        "buy_usd": 123173613,
+        "ratio": 2,
+        "zero_buy": false,
+        "form4_count": 185,
+        "skipped_no_price": 0,
+        "skipped_amendments": 0,
+        "skipped_ad_mismatch": 0,
+        "skipped_non_xml": 0,
+        "by_ticker": {
+          "NVDA": {
+            "sell_usd": 5580633,
+            "buy_usd": 0,
+            "form4_count": 13
+          },
+          "AVGO": {
+            "sell_usd": 0,
+            "buy_usd": 0,
+            "form4_count": 0
+          },
+          "AMD": {
+            "sell_usd": 40567932,
+            "buy_usd": 0,
+            "form4_count": 12
+          },
+          "MSFT": {
+            "sell_usd": 0,
+            "buy_usd": 0,
+            "form4_count": 29
+          },
+          "GOOGL": {
+            "sell_usd": 23917,
+            "buy_usd": 0,
+            "form4_count": 11
+          },
+          "META": {
+            "sell_usd": 16708797,
+            "buy_usd": 0,
+            "form4_count": 20
+          },
+          "AMZN": {
+            "sell_usd": 18034753,
+            "buy_usd": 0,
+            "form4_count": 16
+          },
+          "ORCL": {
+            "sell_usd": 0,
+            "buy_usd": 0,
+            "form4_count": 2
+          },
+          "TSM": {
+            "sell_usd": 0,
+            "buy_usd": 920093,
+            "form4_count": 63
+          },
+          "MU": {
+            "sell_usd": 0,
+            "buy_usd": 0,
+            "form4_count": 0
+          },
+          "ARM": {
+            "sell_usd": 3012657,
+            "buy_usd": 0,
+            "form4_count": 7
+          },
+          "PLTR": {
+            "sell_usd": 167133058,
+            "buy_usd": 122253519,
+            "form4_count": 12
+          }
+        },
+        "prefetch_fetched_at": "2026-12-14T05:46:41.526Z",
+        "prefetch_workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/49221870353",
+        "upstream_source": "SEC EDGAR (data.sec.gov submissions + Form 4 XML)",
+        "this_run_source_audit": [
+          {
+            "url": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+            "checked_at": "2026-12-14T16:19:34Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-11-14",
+          "end": "2026-12-14"
+        }
+      },
+      "rationale": "截至12月14日的30天，12家公司185份Form 4中公开市场卖出2.511亿美元、买入1.232亿美元，卖买比由2.7降到2.0。PLTR占买入额约99%，不能据此判断整个行业都在增持。"
+    },
+    "ai_ipo_pipeline": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:06:33Z",
+      "urls": [
+        "https://stockanalysis.com/ipos/filings/",
+        "https://stockanalysis.com/ipos/calendar/",
+        "https://news.bloomberglaw.com/capital-markets/dayone-is-said-to-pause-us-ipo-on-data-center-market-concerns",
+        "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+        "https://www.prnewswire.com/news-releases/sb-energy-announces-public-filing-of-registration-statement-for-proposed-initial-public-offering-302866135.html",
+        "https://www.investing.com/news/stock-market-news/data-center-firm-switch-confidentially-files-for-us-ipo-bloomberg-news-reports-4847526",
+        "https://www.renaissancecapital.com/Profile/AICPU/Compute-AI-Acquisition/IPO",
+        "https://www.renaissancecapital.com/IPO-Center/News/122863/malaysia-based-tax-software-and-ai-solutions-provider-algobizz-files",
+        "https://www.axios.com/2026/06/08/openai-ipo?stream=top",
+        "https://www.businessinsider.com/openai-to-aim-for-a-first-half-of-2027-2026-12",
+        "https://www.sec.gov/Archives/edgar/data/2163649/000118518526005904/judyss1110526.htm"
+      ],
+      "raw": {
+        "basis": "Recorded source searches and actual opened sources; absence is a due-diligence finding, not universal proof.",
+        "prior_count": 6,
+        "deduplicated_count": 7,
+        "list": [
+          {
+            "name": "DayOne Data Centers",
+            "status": "postponed, no withdrawal identified",
+            "date": "2026-11-20",
+            "url": "https://news.bloomberglaw.com/capital-markets/dayone-is-said-to-pause-us-ipo-on-data-center-market-concerns"
+          },
+          {
+            "name": "Nscale",
+            "status": "delayed; financing uncertainty",
+            "date": "2026-12-10",
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
+          },
+          {
+            "name": "SB Energy",
+            "status": "public S-1 announced",
+            "date": "2026-09-01",
+            "url": "https://www.prnewswire.com/news-releases/sb-energy-announces-public-filing-of-registration-statement-for-proposed-initial-public-offering-302866135.html"
+          },
+          {
+            "name": "Switch",
+            "status": "confidential filing reported",
+            "date": "2026-08-07",
+            "url": "https://www.investing.com/news/stock-market-news/data-center-firm-switch-confidentially-files-for-us-ipo-bloomberg-news-reports-4847526"
+          },
+          {
+            "name": "Compute AI Acquisition Corp.",
+            "status": "AI SPAC filed",
+            "date": "2026-11-13",
+            "url": "https://www.renaissancecapital.com/Profile/AICPU/Compute-AI-Acquisition/IPO"
+          },
+          {
+            "name": "Algobizz Limited",
+            "status": "public filing",
+            "date": "2026-11-25",
+            "url": "https://www.renaissancecapital.com/IPO-Center/News/122863/malaysia-based-tax-software-and-ai-solutions-provider-algobizz-files"
+          },
+          {
+            "name": "OpenAI",
+            "status": "June 8 confidential submission reconfirmed; reported H1 2027 aim, not a calendar date",
+            "date": "2026-12-11",
+            "url": "https://www.businessinsider.com/openai-to-aim-for-a-first-half-of-2027-2026-12"
+          }
+        ],
+        "new_filings_this_week": 0,
+        "prior_filing_catch_up": [
+          "OpenAI"
+        ],
+        "nonqualifying_observations": [
+          "Dec 9 Judys SPAC filing has no specific AI focus."
+        ],
+        "this_run_source_audit": [
+          {
+            "url": "https://stockanalysis.com/ipos/filings/",
+            "checked_at": "2026-12-14T16:01:44Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://stockanalysis.com/ipos/calendar/",
+            "checked_at": "2026-12-14T16:01:43Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://news.bloomberglaw.com/capital-markets/dayone-is-said-to-pause-us-ipo-on-data-center-market-concerns",
+            "checked_at": "2026-12-14T16:06:33Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/sb-energy-announces-public-filing-of-registration-statement-for-proposed-initial-public-offering-302866135.html",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.investing.com/news/stock-market-news/data-center-firm-switch-confidentially-files-for-us-ipo-bloomberg-news-reports-4847526",
+            "checked_at": "2026-12-14T16:04:50Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.renaissancecapital.com/Profile/AICPU/Compute-AI-Acquisition/IPO",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.renaissancecapital.com/IPO-Center/News/122863/malaysia-based-tax-software-and-ai-solutions-provider-algobizz-files",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.axios.com/2026/06/08/openai-ipo?stream=top",
+            "checked_at": "2026-12-14T16:06:00Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.businessinsider.com/openai-to-aim-for-a-first-half-of-2027-2026-12",
+            "checked_at": "2026-12-14T16:06:00Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2163649/000118518526005904/judyss1110526.htm",
+            "checked_at": "2026-12-14T16:06:32Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-12-07",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "AI IPO confidentially filed IPO data center company December 7 8 9 10 11 14 2026 IPO AI SPAC IPO filing OpenAI pipeline December 2026 after:2026-12-05",
+          "Nscale Switch DayOne SB Energy Algobizz Compute AI Acquisition December 2026 delayed IPO filing withdrawn shares after:2026-12-06",
+          "\"AI\" confidentially files unicorn IPO December 2026 after:2026-12-06 before:2026-12-15 Wall Street Journal Bloomberg Reuters AI files IPO SpaceX data center",
+          "Nscale SB Energy Switch Algobizz DayOne AI Compute Acquisition Corp. AI S-1 F-1 IPO filings 2026 site:stockanalysis.com OR site:renaissancecapital.com",
+          "\"DayOne\" IPO postponed 2027 November 2026 Reuters DayOne Nscale December \"DayOne\" delayed filings",
+          "OpenAI timing confidential filing delays IPO latest December 2026 plans tender offering US listing after:2026-12-05 before:2026-12-15",
+          "Judys Acquisition $105 million SPAC targeting artificial intelligence AI December 2026 IPO target industry",
+          "\"SB Energy\" IPO shares December 2026 priced SBE stock priced 2026 SB energy stockanalysis"
+        ],
+        "sources_checked": [
+          "https://stockanalysis.com/ipos/filings/",
+          "https://stockanalysis.com/ipos/calendar/",
+          "https://news.bloomberglaw.com/capital-markets/dayone-is-said-to-pause-us-ipo-on-data-center-market-concerns",
+          "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+          "https://www.prnewswire.com/news-releases/sb-energy-announces-public-filing-of-registration-statement-for-proposed-initial-public-offering-302866135.html",
+          "https://www.investing.com/news/stock-market-news/data-center-firm-switch-confidentially-files-for-us-ipo-bloomberg-news-reports-4847526",
+          "https://www.renaissancecapital.com/Profile/AICPU/Compute-AI-Acquisition/IPO",
+          "https://www.renaissancecapital.com/IPO-Center/News/122863/malaysia-based-tax-software-and-ai-solutions-provider-algobizz-files",
+          "https://www.axios.com/2026/06/08/openai-ipo?stream=top",
+          "https://www.businessinsider.com/openai-to-aim-for-a-first-half-of-2027-2026-12",
+          "https://www.sec.gov/Archives/edgar/data/2163649/000118518526005904/judyss1110526.htm"
+        ],
+        "events": [
+          {
+            "date": "2026-12-10",
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+            "what": "Reuters reports a project pause and continuing IPO delays at Nscale. No withdrawal identified."
+          },
+          {
+            "date": "2026-12-11",
+            "url": "https://www.businessinsider.com/openai-to-aim-for-a-first-half-of-2027-2026-12",
+            "what": "Reported first-half 2027 target prompted a list catch-up for OpenAI, which disclosed a confidential submission on June 8. Not a new filing.",
+            "filing_source": "https://www.axios.com/2026/06/08/openai-ipo?stream=top"
+          }
+        ]
+      },
+      "rationale": "延续上期6家，DayOne和Nscale推迟但未见撤回。媒体12月11日报道OpenAI争取明年上半年上市，复核其6月已秘密递表，名单补列至7家。不是本周新递表，也未定价。"
+    },
+    "hy_oas": {
+      "kind": "prefetch",
+      "checked_at": "2026-12-14T16:19:34Z",
+      "urls": [
+        "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json"
+      ],
+      "raw": {
+        "oas_bps": 376,
+        "obs_date": "2026-12-10",
+        "recent": [
+          {
+            "date": "2026-12-10",
+            "bps": 376
+          },
+          {
+            "date": "2026-12-09",
+            "bps": 365
+          },
+          {
+            "date": "2026-12-08",
+            "bps": 360
+          },
+          {
+            "date": "2026-12-07",
+            "bps": 363
+          },
+          {
+            "date": "2026-12-04",
+            "bps": 355
+          }
+        ],
+        "prefetch_fetched_at": "2026-12-14T05:46:41.526Z",
+        "prefetch_workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/49221870353",
+        "upstream_source": "FRED API BAMLH0A0HYM2",
+        "this_run_source_audit": [
+          {
+            "url": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+            "checked_at": "2026-12-14T16:19:34Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "12月10日美国高收益债期权调整利差为376bp，较12月3日348bp走阔28bp，越过350bp黄线；12月8日至10日依次为360、365、376bp。"
+    },
+    "dc_abs_spread": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:13:10Z",
+      "urls": [
+        "https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/",
+        "https://www.datacenterdynamics.com/en/news/edged-sees-credit-ratings-downgraded-due-to-challenges-at-chicago-data-center-project/",
+        "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-places-edged-compute-idr-senior-secured-notes-on-rating-watch-negative-25-11-2026/",
+        "https://staff.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_11_23_26.aspx",
+        "https://www.breakingviews.com/40925ca4af2b/columns/considered-view/banks-are-canary-data-centre-debt-mine-2026-11-25/",
+        "https://www.privatewealthdaily.com/story/compass-pauses-380-million-data-center-abs-sale?rec=1",
+        "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+        "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
+      ],
+      "raw": {
+        "basis": "dc_abs_project_finance_credit_status",
+        "additional_stress": "Nscale Monarch construction paused pending financing per Reuters Dec 9. Not evidence of a default.",
+        "secondary_sale_note": "Reuters Nov 25: HSBC sold a $300m piece of Project Jupiter near 85 cents. Not a new issue or an independent default.",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/",
+            "checked_at": "2026-12-14T16:06:33Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.datacenterdynamics.com/en/news/edged-sees-credit-ratings-downgraded-due-to-challenges-at-chicago-data-center-project/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-places-edged-compute-idr-senior-secured-notes-on-rating-watch-negative-25-11-2026/",
+            "checked_at": "2026-12-14T16:03:18Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://staff.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_11_23_26.aspx",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.breakingviews.com/40925ca4af2b/columns/considered-view/banks-are-canary-data-centre-debt-mine-2026-11-25/",
+            "checked_at": "2026-12-14T16:13:10Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.privatewealthdaily.com/story/compass-pauses-380-million-data-center-abs-sale?rec=1",
+            "checked_at": "2026-12-14T16:13:10Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-09-15",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "Data centre asset backed bond market December 2026 defaults downgrades spreads repricing AI new ABS after:2026-12-04 before:2026-12-15",
+          "site:ir.applieddigital.com \"December 11\" \"ComputeCo 4\" $1.49 billion current report tranche note purchase November 20 2026",
+          "after:2026-12-06 before:2026-12-15 \"data center\" \"financing\" credit facilities data center tenants Edged Hut8 Cipher Hut 8 QTS December 2026 site:reuters.com OR site:datacenterfrontier.com OR site:datacenterdynamics.com",
+          "\"data center\" financing closed December 2026 private credit debt loans AI data centers after:2026-12-05 before:2026-12-15",
+          "site:spglobal.com \"Edged Compute\" lowered November 25 2026 rating downgrade",
+          "\"BODI 2026-DC3\" proceeds refinancing CMBS Gainesville Virginia loan"
+        ],
+        "sources_checked": [
+          "https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/",
+          "https://www.datacenterdynamics.com/en/news/edged-sees-credit-ratings-downgraded-due-to-challenges-at-chicago-data-center-project/",
+          "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-places-edged-compute-idr-senior-secured-notes-on-rating-watch-negative-25-11-2026/",
+          "https://staff.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_11_23_26.aspx",
+          "https://www.breakingviews.com/40925ca4af2b/columns/considered-view/banks-are-canary-data-centre-debt-mine-2026-11-25/",
+          "https://www.privatewealthdaily.com/story/compass-pauses-380-million-data-center-abs-sale?rec=1",
+          "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+          "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
+        ],
+        "events": [
+          {
+            "date": "2026-09-24",
+            "url": "https://www.breakingviews.com/40925ca4af2b/columns/considered-view/banks-are-canary-data-centre-debt-mine-2026-11-25/",
+            "what": "Oracle invoked force majeure at Project Jupiter after power delays. Prior dated event; Reuters reconfirms late September.",
+            "event_type": "force_majeure",
+            "confirmed": true
+          },
+          {
+            "date": "2026-11-23",
+            "url": "https://staff.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_11_23_26.aspx",
+            "what": "CREFC comparison: five-year single-A data-center ABS averaged T+257 in the trailing three months versus T+195 in Q1. Oct 20 EdgeCore print T+325.",
+            "event_type": "spread_widening",
+            "confirmed": true,
+            "spread_before_bps": 195,
+            "spread_after_bps": 257,
+            "spread_change_bps": 62
+          },
+          {
+            "date": "2026-11-25",
+            "url": "https://www.datacenterdynamics.com/en/news/edged-sees-credit-ratings-downgraded-due-to-challenges-at-chicago-data-center-project/",
+            "what": "Edged Compute secured notes were downgraded to BB from BB+ by S&P. Fitch put the issuer and notes on negative watch. Dec 1 coverage confirms prior dated event.",
+            "event_type": "downgrade",
+            "confirmed": true,
+            "fitch_url": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-places-edged-compute-idr-senior-secured-notes-on-rating-watch-negative-25-11-2026/"
+          },
+          {
+            "date": "2026-11-26",
+            "url": "https://www.privatewealthdaily.com/story/compass-pauses-380-million-data-center-abs-sale?rec=1",
+            "what": "Compass reportedly deferred its $380m ABS sale. Delay rather than confirmed withdrawal.",
+            "event_type": "issuance_delay",
+            "confirmed": true
+          },
+          {
+            "date": "2026-12-02",
+            "url": "https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/",
+            "what": "Reuters/LSEG found a median 118bp widening over three months for project bonds within a 110-bond panel; large cloud companies +18bp.",
+            "event_type": "spread_widening",
+            "confirmed": true,
+            "spread_change_bps": 118
+          },
+          {
+            "date": "2026-12-03",
+            "url": "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+            "what": "BODI 2026-DC3 priced $400m in floating-rate CMBS; pricing demonstrates access, not a system-wide all-clear.",
+            "event_type": "smooth_issuance",
+            "confirmed": true
+          }
+        ]
+      },
+      "rationale": "近90天，Edged项目债从BB+降至BB；路透12月2日公布的项目债三个月利差走阔中位数为118bp，超过50bp红线。12月3日仍有4亿美元BODI证券化定价，说明渠道尚未关闭。"
+    },
+    "neocloud_credit": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:06:33Z",
+      "urls": [
+        "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+        "https://www.reuters.com/business/with-markets-reeling-investors-limbo-over-nvidia-uncertainty-shrouds-ai-buildout-2026-12-14/",
+        "https://www.datacenterfrontier.com/press-releases/news/55424605/dcf-signal-capital-meets-reality-december-711-2026",
+        "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+        "https://www.reuters.com/legal/litigation/takeaways-nvidias-delayed-quarterly-filing-ceo-pay-cut-2026-12-10/",
+        "https://lambda.com/investors"
+      ],
+      "raw": {
+        "basis": "Recorded issuer-specific searches and actually opened sources; an empty event list is a due-diligence finding, not universal proof.",
+        "universe": [
+          "CoreWeave",
+          "Nebius",
+          "Nscale",
+          "Lambda",
+          "Crusoe"
+        ],
+        "qualifying_events_found": 0,
+        "rating_search_outcome": "No confirming downgrade, formal watch or default for these five in accessible reports. Agency searches supplemented with named issuer and news checks; three individual agency pages unavailable.",
+        "important_nonqualifying_stress": [
+          "Nscale Monarch site paused pending financing; not a default or formal rating watch.",
+          "Edged is the financed project, separate from CoreWeave as tenant."
+        ],
+        "this_run_source_audit": [
+          {
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/with-markets-reeling-investors-limbo-over-nvidia-uncertainty-shrouds-ai-buildout-2026-12-14/",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.datacenterfrontier.com/press-releases/news/55424605/dcf-signal-capital-meets-reality-december-711-2026",
+            "checked_at": "2026-12-14T16:06:00Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+            "checked_at": "2026-12-14T16:06:00Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/legal/litigation/takeaways-nvidias-delayed-quarterly-filing-ceo-pay-cut-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://lambda.com/investors",
+            "checked_at": "2026-12-14T16:06:33Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-09-15",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "CoreWeave Nebius Nscale Crusoe Lambda CreditWatch downgrade Moody’s Fitch S&P ratings default watch data centers after:2026-09-14 before:2026-12-15",
+          "\"CoreWeave\" OR \"Nebius\" OR \"Nscale\" credit rating downgrade site:fitchratings.com OR site:ratings.moodys.com OR site:spglobal.com after:2026-09-14 before:2026-12-15",
+          "CoreWeave Nebius Nscale Lambda Crusoe bonds secured GPU debt credit financing loans data centers after:2026-12-05 before:2026-12-15",
+          "after:2026-12-06 before:2026-12-15 \"data center\" \"financing\" credit facilities data center tenants Edged Hut8 Cipher Hut 8 QTS December 2026 site:reuters.com OR site:datacenterfrontier.com OR site:datacenterdynamics.com"
+        ],
+        "sources_checked": [
+          "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+          "https://www.reuters.com/business/with-markets-reeling-investors-limbo-over-nvidia-uncertainty-shrouds-ai-buildout-2026-12-14/",
+          "https://www.datacenterfrontier.com/press-releases/news/55424605/dcf-signal-capital-meets-reality-december-711-2026",
+          "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+          "https://www.reuters.com/legal/litigation/takeaways-nvidias-delayed-quarterly-filing-ceo-pay-cut-2026-12-10/",
+          "https://lambda.com/investors"
+        ],
+        "events": []
+      },
+      "rationale": "90天内扫描五家新云厂商，未见新增可确认违约、降级或正式评级观察。Nscale暂停西弗吉尼亚项目等待融资，仍有压力；Edged被降级的是项目债，不是租户CoreWeave。",
+      "attempted_urls": [
+        "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3543327",
+        "https://ratings.moodys.com/ratings-news/467127",
+        "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-expects-to-rate-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-exp-01-12-2026/dodd-frank-disclosure"
+      ]
+    },
+    "debt_capex_ratio": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:15:55Z",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm",
+        "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001493152-26-055870/0001493152-26-055870.pdf#page=2",
+        "https://www.prnewswire.com/news-releases/edged-us-secures-1-7-billion-in-new-financing-commitments-to-support-continued-platform-growth-302959858.html",
+        "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+        "https://www.kbra.com/publications/sMXGqdnd/kbra-assigns-preliminary-ratings-to-bodi-2026-dc3?format=web",
+        "https://www.sec.gov/Archives/edgar/data/2069692/000206969226000072/osnl-20261110.htm",
+        "https://ccir.io/credit/data-centers",
+        "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+        "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/",
+        "https://www.globenewswire.com/news-release/2026/12/14/3420604/0/en/terawulf-inc-announces-proposed-offering-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus.html",
+        "https://www.commercialsearch.com/news/blackstone-jv-seeks-720m-for-mississippi-data-center/",
+        "https://indices.kbra.com/publications/RVHbzLpp/kbra-assigns-preliminary-ratings-to-bxdct-2026-jan?format=web",
+        "https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm"
+      ],
+      "raw": {
+        "basis": "Weekly signed/priced/closed incremental debt scan. Facility ceilings are identified as signed/closed commitments and not represented as cash already drawn.",
+        "annual_financing": {
+          "anchor_usd_b": 755.4594625,
+          "prior_anchor_usd_b": 753.9394625,
+          "range_usd_b": [
+            755.4594625,
+            782.0
+          ],
+          "as_of": "2026-12-14",
+          "scope": "All-in issuance floor rolled forward from the Nov 22 reconciliation, not a new full estimate."
+        },
+        "capex_denominator": {
+          "usd_b": 1000.0,
+          "scope": "Unchanged scope-matched global 2026 AI infrastructure investment denominator from the 2026-11-22 full reconciliation."
+        },
+        "ratio_pct": 75.54594625,
+        "weekly_new_booked_usd_b": 1.52,
+        "weekly_correction_delta_usd_b": 0,
+        "historical_catch_up_usd_b": 0,
+        "ledger_total_usd_b": 373.9674625,
+        "selected_ledger_annualized_run_rate_usd_b": 392.235988,
+        "selected_ledger_annualized_ratio_pct": 39.223599,
+        "annualization": "YTD x 365/348",
+        "last_full_recon": "2026-11-22",
+        "reconciliation_age_days": 22,
+        "full_reconciliation_due": false,
+        "reconciliation_incomplete": false,
+        "next_full_reconciliation_due": "2026-12-20",
+        "applied": {
+          "gross_principal_usd_b": 1.49,
+          "bridge_already_booked_usd_b": 0.3,
+          "net_increment_usd_b": 1.19,
+          "date": "2026-12-11",
+          "price_pct": 95.607
+        },
+        "edged": {
+          "single_identifiable_upsize_usd_b": 0.33,
+          "revolver_limit_usd_b": 0.395,
+          "letter_of_credit_usd_b": 0.95
+        },
+        "dedup_follow_up": [
+          {
+            "name": "BODI 2026-DC3",
+            "amount_usd_b": 0.4,
+            "date": "2026-12-03",
+            "reason": "Dec 7 CREFC confirms pricing. KBRA identifies 54MW in Gainesville, VA. Same size/location as recorded Nov 10 GCDC 3 mortgage ($512.6m). Incremental principal not established; investigate at reconciliation.",
+            "urls": [
+              "https://www.kbra.com/publications/sMXGqdnd/kbra-assigns-preliminary-ratings-to-bodi-2026-dc3?format=web",
+              "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+              "https://www.sec.gov/Archives/edgar/data/2069692/000206969226000072/osnl-20261110.htm"
+            ]
+          },
+          {
+            "name": "TeraWulf",
+            "amount_usd_b": 5.25,
+            "reason": "proposed Dec 14 only",
+            "url": "https://www.globenewswire.com/news-release/2026/12/14/3420604/0/en/terawulf-inc-announces-proposed-offering-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus.html"
+          },
+          {
+            "name": "BXDCT 2026-JAN",
+            "amount_usd_b": 0.72,
+            "reason": "preliminary and may relate to recorded Blackstone JV; no incremental closing verified",
+            "url": "https://indices.kbra.com/publications/RVHbzLpp/kbra-assigns-preliminary-ratings-to-bxdct-2026-jan?format=web"
+          },
+          {
+            "name": "Nscale Monarch",
+            "reason": "financing pending",
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
+          },
+          {
+            "name": "NTT",
+            "reason": "seeking, not verified as closed",
+            "url": "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/"
+          }
+        ],
+        "this_run_source_audit": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
+            "checked_at": "2026-12-14T16:06:32Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm",
+            "checked_at": "2026-12-14T16:15:42Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001493152-26-055870/0001493152-26-055870.pdf#page=2",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/edged-us-secures-1-7-billion-in-new-financing-commitments-to-support-continued-platform-growth-302959858.html",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.kbra.com/publications/sMXGqdnd/kbra-assigns-preliminary-ratings-to-bodi-2026-dc3?format=web",
+            "checked_at": "2026-12-14T16:04:12Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2069692/000206969226000072/osnl-20261110.htm",
+            "checked_at": "2026-12-14T16:15:54Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ccir.io/credit/data-centers",
+            "checked_at": "2026-12-14T16:15:55Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.globenewswire.com/news-release/2026/12/14/3420604/0/en/terawulf-inc-announces-proposed-offering-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus.html",
+            "checked_at": "2026-12-14T16:06:33Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.commercialsearch.com/news/blackstone-jv-seeks-720m-for-mississippi-data-center/",
+            "checked_at": "2026-12-14T16:06:33Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://indices.kbra.com/publications/RVHbzLpp/kbra-assigns-preliminary-ratings-to-bxdct-2026-jan?format=web",
+            "checked_at": "2026-12-14T16:13:10Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm",
+            "checked_at": "2026-12-14T16:15:41Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-12-04",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "\"data center\" financing closed December 2026 private credit debt loans AI data centers after:2026-12-05 before:2026-12-15",
+          "December 2026 project financing \"data center\" GPU AI debt funding loans financing secured billion after:2026-12-05 before:2026-12-15 hyperscaler bond offering",
+          "CoreWeave Nebius Nscale Lambda Crusoe bonds secured GPU debt credit financing loans data centers after:2026-12-05 before:2026-12-15",
+          "\"data center\" ABS project bonds priced placement December 2026 December 7 8 9 10 11 after:2026-12-05 before:2026-12-15 financing AI issuance",
+          "data center financing private credit arranged debt December 2026 site:datacenterdynamics.com after:2026-12-05 before:2026-12-15",
+          "site:prnewswire.com OR site:businesswire.com OR site:globenewswire.com datacenter data center debt loan closes financing secured AI GPU after:2026-12-05 before:2026-12-15",
+          "December 2026 AI debt offerings data center bond sale funding Oracle Amazon Alphabet Meta Microsoft hyperscaler Stargate after:2026-12-05 before:2026-12-15",
+          "Data centre asset backed bond market December 2026 defaults downgrades spreads repricing AI new ABS after:2026-12-04 before:2026-12-15",
+          "site:ir.applieddigital.com \"December 11\" \"ComputeCo 4\" $1.49 billion current report tranche note purchase November 20 2026",
+          "after:2026-12-06 before:2026-12-15 \"data center\" \"financing\" credit facilities data center tenants Edged Hut8 Cipher Hut 8 QTS December 2026 site:reuters.com OR site:datacenterfrontier.com OR site:datacenterdynamics.com",
+          "\"December\" \"data center\" \"financing\" \"debt\" data centres financing debt neocloud after:2026-12-06 before:2026-12-15 \"billion\" site:datacenterdynamics.com/en/news/",
+          "site:sec.gov \"December 2026\" \"data center\" loan financing \"December 11, 2026\" CoreWeave OR Cipher OR Applied Digital OR nebIus OR Hut 8 data center credit facility loan AI",
+          "\"data center\" \"December 11, 2026\" \"financing\" debt project construction credit $ loan GPU data centre data centers Oracle $ bonds AI",
+          "\"data center\" \"December 9, 2026\" debt financing credit facility $ million financing data centre securitization GPU banks",
+          "\"BODI 2026-DC3\" $400m Blackstone refinancing data center December assets proceeds debt 2026",
+          "\"Edged US\" $395 facility upsized corporate previous amount loan project financing $1.7 billion December 2026",
+          "\"Data center\" December 2026 secures \"December 14, 2026\" data centre debt project credit $ facility loan market this week financing price December 7, 2026 News",
+          "after:2026-12-06 before:2026-12-15 AI data centers US bonds sovereign financings loan closing hyperscaler December 2026 mortgage loan financing signed",
+          "Blue Owl GCDC3 mortgage $512.6 million data center Virginia named 2026 GCDC3 November 8-K",
+          "Gainesville 54 MW BODI loan refinance 400 Blackstone Blue Owl data center 2026 DC3 refinancing CMBS issuer Dec 3",
+          "Blackstone \"JAN\" $720M financing CMBS price closed Mississippi data center December 2026"
+        ],
+        "sources_checked": [
+          "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm",
+          "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001493152-26-055870/0001493152-26-055870.pdf#page=2",
+          "https://www.prnewswire.com/news-releases/edged-us-secures-1-7-billion-in-new-financing-commitments-to-support-continued-platform-growth-302959858.html",
+          "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_7_26.aspx",
+          "https://www.kbra.com/publications/sMXGqdnd/kbra-assigns-preliminary-ratings-to-bodi-2026-dc3?format=web",
+          "https://www.sec.gov/Archives/edgar/data/2069692/000206969226000072/osnl-20261110.htm",
+          "https://ccir.io/credit/data-centers",
+          "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+          "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/",
+          "https://www.globenewswire.com/news-release/2026/12/14/3420604/0/en/terawulf-inc-announces-proposed-offering-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus.html",
+          "https://www.commercialsearch.com/news/blackstone-jv-seeks-720m-for-mississippi-data-center/",
+          "https://indices.kbra.com/publications/RVHbzLpp/kbra-assigns-preliminary-ratings-to-bxdct-2026-jan?format=web",
+          "https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm"
+        ],
+        "events": [
+          {
+            "date": "2026-12-08",
+            "url": "https://www.prnewswire.com/news-releases/edged-us-secures-1-7-billion-in-new-financing-commitments-to-support-continued-platform-growth-302959858.html",
+            "what": "Only the explicit $330m multi-asset facility increase. Exclude the $395m revolver ceiling (prior utilization/size unclear), $950m letter of credit and optional expansion. Commitment, not cash drawn.",
+            "borrower": "Edged US (multi-asset project financing)",
+            "amount_usd_b": 0.33
+          },
+          {
+            "date": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
+            "what": "Closed $1.49B 8.50% senior secured 2031 notes at 95.607. Deduct the full $300m Delta Forge bridge already recorded Nov 23 because proceeds repay any balance. The $1.19B increment is non-overlapping principal, not cash proceeds or an assumption that the bridge was drawn.",
+            "borrower": "Applied Digital (APLD ComputeCo 4 / Delta Forge 1)",
+            "amount_usd_b": 1.19
+          }
+        ]
+      },
+      "rationale": "本周新增15.2亿美元：Applied Digital发行14.9亿扣已记过桥3亿，净增11.9亿；Edged项目额度增3.3亿。年内逐笔台账3739.7亿美元，年化3922.4亿美元，除以1万亿美元为39.22%。与全口径下限75.55%差逾15%，两种覆盖口径跨39.22%至75.55%，前者漏项，不替代全口径。11月22日完整对账，12月20日到期。"
+    },
+    "token_volume_mom": {
+      "kind": "prefetch",
+      "checked_at": "2026-12-14T16:19:34Z",
+      "urls": [
+        "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json"
+      ],
+      "raw": {
+        "last30_tokens": 1117532309113251,
+        "prev30_tokens": 834005410690365,
+        "last30_tokens_t": 1117.5,
+        "prev30_tokens_t": 834,
+        "mom_pct": 34,
+        "last_data_date": "2026-12-13",
+        "days_covered": 70,
+        "daily_tail": [
+          {
+            "date": "2026-12-07",
+            "tokens_t": 32.4
+          },
+          {
+            "date": "2026-12-08",
+            "tokens_t": 35.6
+          },
+          {
+            "date": "2026-12-09",
+            "tokens_t": 39.4
+          },
+          {
+            "date": "2026-12-10",
+            "tokens_t": 39.1
+          },
+          {
+            "date": "2026-12-11",
+            "tokens_t": 40.3
+          },
+          {
+            "date": "2026-12-12",
+            "tokens_t": 34.8
+          },
+          {
+            "date": "2026-12-13",
+            "tokens_t": 31.1
+          }
+        ],
+        "prefetch_fetched_at": "2026-12-14T05:46:41.526Z",
+        "prefetch_workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/49221870353",
+        "upstream_source": "https://openrouter.ai/api/v1/datasets/rankings-daily",
+        "this_run_source_audit": [
+          {
+            "url": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+            "checked_at": "2026-12-14T16:19:34Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "截至12月13日，OpenRouter全平台滚动30天用量为1117.5万亿个token，前30天834.0万亿；增长34.0%，较上期增速35.9%低1.9个百分点。用量增加，增速放慢。"
+    },
+    "gpu_rental_price": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:04:11Z",
+      "urls": [
+        "https://getdeploying.com/gpu-price-trends",
+        "https://getdeploying.com/dataset/gpu-prices",
+        "https://getdeploying.com/reference/cloud-gpu/nvidia-h100"
+      ],
+      "raw": {
+        "basis": "getdeploying",
+        "week": "2026-12-14",
+        "h100_median_on_demand_usd_hr": 3.79,
+        "provider_count": 51,
+        "prior_median_usd_hr": 3.77,
+        "prior_week_observed": "2026-11-30",
+        "sample_median_change_pct": 0.5305,
+        "h100_four_week_change_pct": -4.5,
+        "h100_yoy_pct": 27,
+        "live_cross_check": 3.75,
+        "method": "On-demand listed configurations normalized per GPU; not restricted to in-stock offers.",
+        "this_run_source_audit": [
+          {
+            "url": "https://getdeploying.com/gpu-price-trends",
+            "checked_at": "2026-12-14T16:01:44Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://getdeploying.com/dataset/gpu-prices",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://getdeploying.com/reference/cloud-gpu/nvidia-h100",
+            "checked_at": "2026-12-14T16:01:20Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "12月14日当周51家供应商的H100按需报价中位数为每卡每小时3.79美元，较上个可用周点11月30日的3.77高0.53%。四周跌4.5%，同比涨27%，总体稳定。含多卡折算，非现货成交价。"
+    },
+    "arr_2nd_deriv": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:13:10Z",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074628/anthropicpbc-fwpjapanprospa.htm",
+        "https://www.marketscreener.com/news/anthropic-revenue-run-rate-tops-65-billion-source-says-ce7859dcdd80ff2d",
+        "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+        "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+        "https://www.investing.com/news/stock-market-news/openais-annual-recurring-revenue-nears-70-billion-axios-reports-4923088"
+      ],
+      "raw": {
+        "basis": "same_basis_disclosed_series_3m_vs_prior3m",
+        "source_filing": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+        "reported_latest_usd_bn": 81,
+        "reported_october_increase_usd_bn": 10,
+        "queries": [
+          "Anthropic latest December 2026 November actual annualized revenue run rate 81 billion December 2026 Anthropic reports after:2026-12-04",
+          "OpenAI latest December 2026 annualized run rate revenue net gross \"billion\" November December 2026 after:2026-12-05",
+          "site:sec.gov \"Anthropic\" \"$81 billion\" Run-rate revenue October 31 revenue run rate November 2026 424B4 net revenue"
+        ],
+        "series": "Anthropic gross",
+        "anchors": [
+          {
+            "cutoff": "2026-10-31",
+            "actual": "2026-10-31",
+            "lag_days": 0,
+            "usd_b": 81,
+            "qualifier": "about",
+            "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074628/anthropicpbc-fwpjapanprospa.htm"
+          },
+          {
+            "cutoff": "2026-07-31",
+            "actual": "2026-07-31",
+            "lag_days": 0,
+            "usd_b": 65,
+            "qualifier": "more_than",
+            "url": "https://www.marketscreener.com/news/anthropic-revenue-run-rate-tops-65-billion-source-says-ce7859dcdd80ff2d"
+          },
+          {
+            "cutoff": "2026-04-30",
+            "actual": "2026-04-06",
+            "lag_days": 24,
+            "usd_b": 30,
+            "qualifier": "more_than",
+            "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
+          }
+        ],
+        "openai_check": {
+          "as_of": "2026-11-30",
+          "amount_usd_b": 50,
+          "qualifier": "about",
+          "basis": "unspecified",
+          "calculation_eligible": false,
+          "source_date": "2026-12-03"
+        },
+        "new_observations": [],
+        "recent_pct": 24.6154,
+        "prior_pct": 116.6667,
+        "acceleration_pp": -92.0513,
+        "latest_release_date": "2026-12-03",
+        "next_expected": "尚未公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074628/anthropicpbc-fwpjapanprospa.htm",
+            "checked_at": "2026-12-14T16:04:50Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.marketscreener.com/news/anthropic-revenue-run-rate-tops-65-billion-source-says-ce7859dcdd80ff2d",
+            "checked_at": "2026-12-14T16:13:10Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+            "checked_at": "2026-12-14T16:13:10Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.investing.com/news/stock-market-news/openais-annual-recurring-revenue-nears-70-billion-axios-reports-4923088",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "Anthropic总额口径的实际披露点为10月底约810亿、7月底超过650亿、4月6日超过300亿美元。以公开数值估算，最近三个月增长24.62%，前段116.67%，相差−92.05个百分点。4月锚比4月底早24天，仅是披露序列增长代理。OpenAI 11月底约500亿美元未区分总额、净额，排除在计算外。"
+    },
+    "enterprise_deploy": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:04:12Z",
+      "urls": [
+        "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/aipulsesurvey-q3.pdf",
+        "https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html"
+      ],
+      "raw": {
+        "basis": "kpmg_significant_workforce_adoption",
+        "current_pct": 44,
+        "previous_pct": 23,
+        "current_quarter": "2026-Q3",
+        "previous_quarter": "2026-Q2",
+        "change_pp": 21,
+        "publication_date": "2026-09-24",
+        "survey_start": "2026-07-24",
+        "survey_end": "2026-08-25",
+        "sample_size": 314,
+        "population": "US executives at organizations with annual revenue >=$1bn",
+        "year_ago_pct": 10,
+        "queries": [
+          "site:kpmg.com US AI Quarterly Pulse \"significant\" workforce adoption Q4 2026 December KPMG US"
+        ],
+        "source_page": 4,
+        "latest_release_date": "2026-09-24",
+        "next_expected": "尚未公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/aipulsesurvey-q3.pdf",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html",
+            "checked_at": "2026-12-14T16:04:12Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "KPMG美国三季度调查中，44%的受访高管报告员工显著采用AI，高于二季度23%和一年前10%。同题环比增加21个百分点，样本314人。未发现更新的同题季度披露。"
+    },
+    "cloud_rpo_growth": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:03:16Z",
+      "urls": [
+        "https://www.oracle.com/se/news/announcement/q1fy27-earnings-release-2026-09-10/",
+        "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
+        "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+      ],
+      "raw": {
+        "basis": "Mixed-date latest disclosed commercial RPO / cloud backlog levels; company definitions and durations differ, so the aggregate is a demand-stock cross-check, not realized revenue.",
+        "orcl_rpo_usd_b": 664,
+        "orcl_asof": "2026-09-10",
+        "msft_commercial_rpo_usd_b": 677,
+        "msft_asof": "2026-09-30",
+        "msft_duration_years": 2.3,
+        "aws_rpo_usd_b": 578,
+        "aws_period_end": "2026-09-30",
+        "aws_duration_yrs": 6.1,
+        "google_cloud_backlog_usd_b": 560.8,
+        "google_period_end": "2026-09-30",
+        "combined_rpo_usd_t": 2.4798,
+        "previous_combined_rpo_usd_t": 2.3529,
+        "combined_change_pct": 5.393345,
+        "release_check": "Oracle FY27 Q2 results scheduled for Dec 14 after market close, later than the check.",
+        "latest_release_date": "2026-10-29",
+        "next_expected": "2026-12-14 美股收盘后，Oracle FY27 Q2",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.oracle.com/se/news/announcement/q1fy27-earnings-release-2026-09-10/",
+            "checked_at": "2026-12-14T16:02:41Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
+            "checked_at": "2026-12-14T16:03:16Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+            "checked_at": "2026-12-14T16:02:09Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "本轮核对微软商业RPO 6770亿、AWS 5780亿、谷歌云5608亿、Oracle 6640亿美元，合计2.4798万亿美元。Oracle下一份财报定于12月14日收盘后，核验时未发布。期限和范围不同，订单不等于已收现金。"
+    },
+    "frontier_progress": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:19:34Z",
+      "urls": [
+        "https://epoch.ai/eci",
+        "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+        "https://epoch.ai/models/claude-fable-5-2",
+        "https://epoch.ai/benchmarks/frontiermath",
+        "https://arcprize.org/results/openai-gpt-6-astra?trk=public_post_comment-text",
+        "https://arcprize.org/results/anthropic-claude-fable-5-2",
+        "https://arcprize.org/results/openai-gpt-6-2-astra",
+        "https://arcprize.org/results",
+        "https://arcprize.org/results/google-gemini-4-carbon",
+        "https://arcprize.org/results/google-gemini-4-neon",
+        "https://metr.org/time-horizons/",
+        "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?type=AI",
+        "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+        "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis",
+        "https://epoch.ai/models/grok-4-7"
+      ],
+      "raw": {
+        "basis": "Epoch ECI is the primary anchor; hard benchmarks and release density are auxiliary and not cross-spliced.",
+        "eci_prefetch": {
+          "basis": "Epoch ECI rolling maximum by model release date; historical cutoffs reconstructed from the same download",
+          "cutoff_date": "2026-12-14",
+          "baseline_cutoffs": {
+            "90d": "2026-09-15",
+            "180d": "2026-06-17",
+            "365d": "2025-12-14"
+          },
+          "current_sota": {
+            "model": "Claude Fable 5.2",
+            "eci": 172.35,
+            "eci_ci_low": 169.23,
+            "eci_ci_high": 175.91,
+            "date": "2026-11-09",
+            "organization": "Anthropic"
+          },
+          "sota_90d_ago": {
+            "model": "GPT-6 Astra",
+            "eci": 168.5,
+            "eci_ci_low": 165.84,
+            "eci_ci_high": 171.53,
+            "date": "2026-09-03",
+            "organization": "OpenAI"
+          },
+          "sota_180d_ago": {
+            "model": "Claude Fable 5",
+            "eci": 163.76,
+            "eci_ci_low": 161.51,
+            "eci_ci_high": 166.37,
+            "date": "2026-06-09",
+            "organization": "Anthropic"
+          },
+          "sota_365d_ago": {
+            "model": "GPT-5.2 Pro",
+            "eci": 157.34,
+            "eci_ci_low": 155.13,
+            "eci_ci_high": 159.72,
+            "date": "2025-12-11",
+            "organization": "OpenAI"
+          },
+          "gain_90d": 3.85,
+          "gain_previous_90d": 4.74,
+          "gain_1y": 15.01,
+          "avg_quarterly_gain_1y": 3.7525,
+          "gain_90d_to_quarterly_1y_ratio": 1.025983,
+          "frontier_entrants_90d": [
+            {
+              "model": "Claude Fable 5.2",
+              "eci": 172.35,
+              "eci_ci_low": 169.23,
+              "eci_ci_high": 175.91,
+              "date": "2026-11-09",
+              "organization": "Anthropic"
+            }
+          ],
+          "models_covered": 269,
+          "models_missing_confidence_intervals": 2,
+          "models_missing_organization": 16,
+          "future_models_excluded": 0,
+          "earliest_model_date": "2023-02-24",
+          "latest_model_date": "2026-12-08"
+        },
+        "eci_fetched_at": "2026-12-14T05:46:41.526Z",
+        "upstream_source": "https://epoch.ai/data/benchmark_data.zip",
+        "prefetch_url": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+        "access": "Opened repository cache and inspected source URL; upstream ZIP unavailable to web viewer. Primary ECI measurements taken from valid cache, not inferred from model pages.",
+        "prior_vintage_gain_90d": 4,
+        "hard_benchmarks": {
+          "benchmark": "ARC-AGI-3 semi-private, Standard harness only",
+          "as_of": "2026-12-14",
+          "anchors": [
+            {
+              "model": "GPT-6 Astra",
+              "date": "2026-09-02",
+              "reasoning": "Max",
+              "pct": 62.7,
+              "url": "https://arcprize.org/results/openai-gpt-6-astra?trk=public_post_comment-text"
+            },
+            {
+              "model": "Claude Fable 5.2",
+              "date": "2026-11-09",
+              "reasoning": "XHigh",
+              "pct": 81.2,
+              "url": "https://arcprize.org/results/anthropic-claude-fable-5-2"
+            },
+            {
+              "model": "Gemini 4 Carbon",
+              "date": "2026-11-10",
+              "reasoning": "Low",
+              "pct": 65.1,
+              "url": "https://arcprize.org/results/google-gemini-4-carbon"
+            },
+            {
+              "model": "GPT-6.2 Astra",
+              "date": "2026-11-17",
+              "reasoning": "Max",
+              "pct": 70.3,
+              "url": "https://arcprize.org/results/openai-gpt-6-2-astra"
+            }
+          ],
+          "observed_change_pp": 18.5,
+          "limitation": "Best located dated Standard anchors, different reasoning budgets. Not an exhaustive matched-compute leaderboard. Neon lists adapter only. Exclude provider-adapter results and saturated ARC-AGI-1/2. No direct ZIP-based auxiliary series in this run."
+        },
+        "release_density": {
+          "count_lower_bound": 7,
+          "unit": "Selected flagship release dates by lab; same-day paired launches counted once. Not an exhaustive count of variants.",
+          "releases": [
+            {
+              "date": "2026-09-21",
+              "url": "https://epoch.ai/models/grok-4-7",
+              "what": "xAI released Grok 4.7",
+              "model": "Grok 4.7",
+              "lab": "xAI"
+            },
+            {
+              "date": "2026-09-22",
+              "url": "https://arcprize.org/results",
+              "what": "Anthropic released Claude Opus 5.5",
+              "model": "Claude Opus 5.5",
+              "lab": "Anthropic"
+            },
+            {
+              "date": "2026-11-09",
+              "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+              "what": "Anthropic released Claude Fable 5.2 / Mythos 5.2",
+              "model": "Claude Fable 5.2 / Mythos 5.2",
+              "lab": "Anthropic"
+            },
+            {
+              "date": "2026-11-10",
+              "url": "https://arcprize.org/results/google-gemini-4-carbon",
+              "what": "Google released Gemini 4 Carbon",
+              "model": "Gemini 4 Carbon",
+              "lab": "Google"
+            },
+            {
+              "date": "2026-11-17",
+              "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+              "what": "OpenAI released GPT-6.2 Astra / Sol",
+              "model": "GPT-6.2 Astra / Sol",
+              "lab": "OpenAI"
+            },
+            {
+              "date": "2026-11-18",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?type=AI",
+              "what": "Google released Gemini 4 Neon",
+              "model": "Gemini 4 Neon",
+              "lab": "Google"
+            },
+            {
+              "date": "2026-12-11",
+              "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+              "what": "OpenAI released GPT-6.3 Astra",
+              "model": "GPT-6.3 Astra",
+              "lab": "OpenAI"
+            }
+          ],
+          "other_releases": "Other variants include Sonnet 5.5, GPT-6.1 Sol/Terra, Gemini 4 Argon/Hydrogen and DeepSeek V4.1 Flash revisions on Oct 17 and Dec 14. Flash refreshes not counted as new flagship families.",
+          "strict_eci_frontier_entrants_90d": 1,
+          "narrative": "Long autonomous tasks and coding remain capability themes alongside efficiency. Dec 11 and Dec 14 releases are newer than the Dec 8 last model in the ECI cache."
+        },
+        "metr_note": "METR says its public time-horizons page is not actively updated. No new point used.",
+        "this_run_source_audit": [
+          {
+            "url": "https://epoch.ai/eci",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+            "checked_at": "2026-12-14T16:19:34Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://epoch.ai/models/claude-fable-5-2",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://epoch.ai/benchmarks/frontiermath",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://arcprize.org/results/openai-gpt-6-astra?trk=public_post_comment-text",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://arcprize.org/results/anthropic-claude-fable-5-2",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://arcprize.org/results/openai-gpt-6-2-astra",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://arcprize.org/results",
+            "checked_at": "2026-12-14T16:17:27Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://arcprize.org/results/google-gemini-4-carbon",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://arcprize.org/results/google-gemini-4-neon",
+            "checked_at": "2026-12-14T16:17:27Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://metr.org/time-horizons/",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?type=AI",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "checked_at": "2026-12-14T16:04:50Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://epoch.ai/models/grok-4-7",
+            "checked_at": "2026-12-14T16:17:27Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-09-15",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "2026 releases frontier OpenAI GPT 6.3 Astra Sol December 2026 official model release date AI Anthropic Claude Fable 5.2 Google Gemini deepmind before:2026-12-15",
+          "site:anthropic.com Claude Fable 5.2 Opus 2026 November December model release October September after:2026-09-14 before:2026-12-15",
+          "site:blog.google Gemini release DeepMind 2026 November December after:2026-09-14 before:2026-12-15 reasoning model flagship",
+          "site:x.ai Grok latest release reasoning December 2026 after:2026-09-14 before:2026-12-15",
+          "site:api-docs.deepseek.com DeepSeek model release October November December 2026 after:2026-09-14 before:2026-12-15",
+          "2026 FrontierMath Tier 4 ARC-AGI-3 Frontier benchmark GPT-6.3 Claude Fable 5.2 latest December 2026 site:epoch.ai OR site:arcprize.org",
+          "site:openai.com/index/ \"GPT-6\" Astra November December 2026 6.3 6.2 after:2026-09-14 before:2026-12-15",
+          "site:arcprize.org ARC-AGI 3 Claude Fable 5.2 81.2% standard GPT-6 Astra scores ARC-AGI-3 GPT-6 max September",
+          "Grok 5 xAI model New Release November 2026 December 2026 latest Grok 4.4 Grok 5 model SpaceX launch after:2026-09-14 before:2026-12-15",
+          "\"Gemini 4\" Argon release Gemini 4 carbon and neon 2026 \"Claude Fable 5.1\" launch date October GPT 6.1 Sol dates frontier September November",
+          "site:epoch.ai/models 2026 \"Grok 4.7\" release date",
+          "site:arcprize.org/results ARC-AGI-3 Standard harness December 2026 Gemini 4 Neon Claude Fable Astra",
+          "site:arcprize.org/results \"GPT-6.3 Astra\" Standard 2026 Dec ARC Prize score",
+          "site:x.ai \"Grok 4.7\" September 21 2026 model Grok release"
+        ],
+        "sources_checked": [
+          "https://epoch.ai/eci",
+          "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/blob/10640fdb4564edd19cc89c3170406b6c718dcb94/docs/data/prefetch/latest.json",
+          "https://epoch.ai/models/claude-fable-5-2",
+          "https://epoch.ai/benchmarks/frontiermath",
+          "https://arcprize.org/results/openai-gpt-6-astra?trk=public_post_comment-text",
+          "https://arcprize.org/results/anthropic-claude-fable-5-2",
+          "https://arcprize.org/results/openai-gpt-6-2-astra",
+          "https://arcprize.org/results",
+          "https://arcprize.org/results/google-gemini-4-carbon",
+          "https://arcprize.org/results/google-gemini-4-neon",
+          "https://metr.org/time-horizons/",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?type=AI",
+          "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+          "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis",
+          "https://epoch.ai/models/grok-4-7"
+        ],
+        "events": [
+          {
+            "date": "2026-09-21",
+            "url": "https://epoch.ai/models/grok-4-7",
+            "what": "xAI released Grok 4.7",
+            "model": "Grok 4.7",
+            "lab": "xAI"
+          },
+          {
+            "date": "2026-09-22",
+            "url": "https://arcprize.org/results",
+            "what": "Anthropic released Claude Opus 5.5",
+            "model": "Claude Opus 5.5",
+            "lab": "Anthropic"
+          },
+          {
+            "date": "2026-11-09",
+            "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+            "what": "Anthropic released Claude Fable 5.2 / Mythos 5.2",
+            "model": "Claude Fable 5.2 / Mythos 5.2",
+            "lab": "Anthropic"
+          },
+          {
+            "date": "2026-11-10",
+            "url": "https://arcprize.org/results/google-gemini-4-carbon",
+            "what": "Google released Gemini 4 Carbon",
+            "model": "Gemini 4 Carbon",
+            "lab": "Google"
+          },
+          {
+            "date": "2026-11-17",
+            "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "what": "OpenAI released GPT-6.2 Astra / Sol",
+            "model": "GPT-6.2 Astra / Sol",
+            "lab": "OpenAI"
+          },
+          {
+            "date": "2026-11-18",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?type=AI",
+            "what": "Google released Gemini 4 Neon",
+            "model": "Gemini 4 Neon",
+            "lab": "Google"
+          },
+          {
+            "date": "2026-12-11",
+            "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+            "what": "OpenAI released GPT-6.3 Astra",
+            "model": "GPT-6.3 Astra",
+            "lab": "OpenAI"
+          }
+        ]
+      },
+      "rationale": "12月14日缓存显示，11月9日发布的Claude Fable 5.2仍以172.35领跑，近90天增3.85点，前段增4.74点，过去一年季均3.7525点。ARC-AGI-3标准框架可核实高点从9月2日62.7%升至11月9日81.2%，推理预算有别。90天至少7次重点发布；12月11日的GPT-6.3尚未纳入此批ECI。",
+      "attempted_urls": [
+        "https://epoch.ai/data/benchmark_data.zip"
+      ]
+    },
+    "accounting_events": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:06:01Z",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+        "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
+        "https://www.sec.gov/enforcement-litigation/accounting-auditing-enforcement-releases",
+        "https://www.sec.gov/newsroom/press-releases?page=0&year=2026",
+        "https://www.sec.gov/enforcement-litigation/litigation-releases"
+      ],
+      "raw": {
+        "basis": "Confirmed accounting-control event, not a finding of fraud or historical financial-statement misstatement.",
+        "unique_cases": 1,
+        "new_cases": 0,
+        "case_key": "NVDA-ICFR-20261203",
+        "fraud_confirmed": false,
+        "this_run_source_audit": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "checked_at": "2026-12-14T16:06:01Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/enforcement-litigation/accounting-auditing-enforcement-releases",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/newsroom/press-releases?page=0&year=2026",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
+            "checked_at": "2026-12-14T16:04:12Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-12-07",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "Nvidia late 10-Q Dec 2026 internal control investigation independent report December 9 SEC customer funding after:2026-12-05",
+          "after:2026-12-05 before:2026-12-15 accounting fraud round-trip AI SEC investigation Oracle NVDA CoreWeave enforcement revenue accounting SEC site:sec.gov OR site:reuters.com OR site:wsj.com"
+        ],
+        "sources_checked": [
+          "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+          "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
+          "https://www.sec.gov/enforcement-litigation/accounting-auditing-enforcement-releases",
+          "https://www.sec.gov/newsroom/press-releases?page=0&year=2026",
+          "https://www.sec.gov/enforcement-litigation/litigation-releases"
+        ],
+        "events": [
+          {
+            "date": "2026-12-09",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "what": "NVIDIA filed its delayed 10-Q confirming previously identified material weaknesses. No identified misstatement of issued financials. This is a follow-up to Dec 3/4, not a second case.",
+            "event_type": "confirmed_material_weakness_and_nonreliance",
+            "confirmed": true,
+            "original_disclosure": "2026-12-04",
+            "historical_misstatement_identified": false,
+            "investigation_ongoing": true
+          }
+        ]
+      },
+      "rationale": "12月9日英伟达补交10-Q，确认此前披露的内控重大缺陷，未发现已发布财务报表错报或重述。相关调查仍在进行，本周按同一案件记1项，没有把它认定为造假或另加一宗。"
+    },
+    "fed_policy": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:02:08Z",
+      "urls": [
+        "https://kairotick.com/markets/fed-rate-probability.html",
+        "https://cdes.com/dashboards/fed-rates",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+      ],
+      "raw": {
+        "meeting_date": "2027-01-27",
+        "current_target_range_pct": [
+          4,
+          4.25
+        ],
+        "current_policy_mid_pct": 4.125,
+        "effective_rate_pct": 4.14,
+        "effective_rate_date": "2026-12-11",
+        "implied_rate_pct": 4.36,
+        "hike_probability_pct": 86,
+        "hike_25bp_probability_pct": 86,
+        "hike_50bp_or_more_probability_pct": 0,
+        "hold_probability_pct": 14,
+        "cut_probability_pct": 0,
+        "implied_action": "+25bp",
+        "probability_as_of": "2026-12-14T15:38:00Z",
+        "basis": "30-Day Fed Funds futures, next meeting",
+        "retrieval": "Kairotick delayed futures estimates, independently displayed by cdes; not the dynamic CME table. Effective 4.14 + 0.86 x 0.25 = 4.355% rounded.",
+        "last_decision_date": "2026-12-09",
+        "last_change_bps": 25,
+        "this_run_source_audit": [
+          {
+            "url": "https://kairotick.com/markets/fed-rate-probability.html",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://cdes.com/dashboards/fed-rates",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": true
+      },
+      "rationale": "美联储12月9日加息25bp至4.00%–4.25%。12月14日15:38 UTC的联邦基金期货推算，1月27日再加25bp概率86%，维持14%，对应有效利率约4.36%。备源报价及会议口径切换，概率与上周不可比。",
+      "attempted_urls": [
+        "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+        "https://www.investing.com/central-banks/fed-rate-monitor"
+      ]
+    },
+    "capex_reaction": {
+      "kind": "current",
+      "checked_at": "2026-12-14T16:04:11Z",
+      "urls": [
+        "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+        "https://stockanalysis.com/stocks/meta/history/",
+        "https://stockanalysis.com/etf/qqq/history/",
+        "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+        "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+        "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+        "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+        "https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results"
+      ],
+      "raw": {
+        "basis": "First full regular session after latest earnings announcement raising capex; close-to-close stock return minus QQQ. Yahoo publicly fetched chart used because opened StockAnalysis page only returned latest50rows; AmazonJuly31close271.58 also directly matches StockAnalysis. Earnings event study, not causal identification.",
+        "queries": [
+          "Microsoft Meta Amazon Google Tesla Nvidia Apple capex raised guidance December 2026 Mag7 earnings increased after:2026-12-06"
+        ],
+        "events": [
+          {
+            "company": "META",
+            "announcement_date": "2026-10-21",
+            "event_date": "2026-10-22",
+            "previous_session": "2026-10-21",
+            "previous_close": 697.52,
+            "close": 648.85,
+            "qqq_previous_close": 725.2,
+            "qqq_close": 704.47,
+            "stock_return_pct": -6.9776,
+            "qqq_return_pct": -2.8585,
+            "excess_return_pp": -4.1191,
+            "guidance": "2026 range $135B to $145B, lower end raised from $130B",
+            "announcement_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+            "price_url": "https://stockanalysis.com/stocks/meta/history/",
+            "qqq_url": "https://stockanalysis.com/etf/qqq/history/"
+          }
+        ],
+        "latest_company": "META",
+        "latest_event_date": "2026-10-22",
+        "excess_return_pp": -4.1191,
+        "price_retrievals": [
+          "https://stockanalysis.com/stocks/meta/history/",
+          "https://stockanalysis.com/etf/qqq/history/"
+        ],
+        "method_this_run": "Rechecked both prices on StockAnalysis. Same close-to-close window as prior event.",
+        "latest_release_date": "2026-10-21",
+        "next_expected": "尚未公布",
+        "this_run_source_audit": [
+          {
+            "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://stockanalysis.com/stocks/meta/history/",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://stockanalysis.com/etf/qqq/history/",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "checked_at": "2026-12-14T16:02:08Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false
+      },
+      "rationale": "复查七大科技公司披露，最近一次符合条件的仍是Meta把年度资本开支下限从1300亿调高至1350亿美元。10月22日股价由697.52跌至648.85美元，QQQ由725.20跌至704.47美元，相对落后4.12个百分点。财报含多重消息，不能归因于单一指引。"
+    },
+    "ceo_hedging": {
+      "kind": "web",
+      "checked_at": "2026-12-14T16:04:50Z",
+      "urls": [
+        "https://www.microsoft.com/en-us/investor/events/fy-2027/latest-from-satya",
+        "https://ulisten.ai/channels/alex-kantrowitz/google-ceo-sundar-pichai-ais-infinite-possibilities-compute_F3ItSTZNtT0/transcript",
+        "https://www.aljazeera.com/economy/2026/12/14/fears-of-an-ai-bubble-have-waned-but-not-gone-away-as-2027-nears",
+        "https://www.latimes.com/business/story/2026-12-03/ai-backlash-has-arrived-silicon-valley-refuses-to-blink",
+        "https://www.cbsnews.com/news/ai-bubble-stocks-investors/?intcid=CNI-00-10aaa3a",
+        "https://www.benzinga.com/markets/prediction-markets/26/10/62202607/jamie-dimon-ai-capital-crunch-rates?mod=mw_quote_news",
+        "https://www.kiplinger.com/business/what-2026-tech-leaders-have-said-about-an-ai-bubble"
+      ],
+      "raw": {
+        "basis": "Recorded source searches and opened sources; absence is a due-diligence finding, not universal proof.",
+        "named_universe": [
+          "Sam Altman",
+          "Sundar Pichai",
+          "Jamie Dimon",
+          "Satya Nadella",
+          "Mark Zuckerberg"
+        ],
+        "exclusions": "Recycled older remarks, generic technology and safety comments excluded.",
+        "this_run_source_audit": [
+          {
+            "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/latest-from-satya",
+            "checked_at": "2026-12-14T16:02:40Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://ulisten.ai/channels/alex-kantrowitz/google-ceo-sundar-pichai-ais-infinite-possibilities-compute_F3ItSTZNtT0/transcript",
+            "checked_at": "2026-12-14T16:03:53Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.aljazeera.com/economy/2026/12/14/fears-of-an-ai-bubble-have-waned-but-not-gone-away-as-2027-nears",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.latimes.com/business/story/2026-12-03/ai-backlash-has-arrived-silicon-valley-refuses-to-blink",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.cbsnews.com/news/ai-bubble-stocks-investors/?intcid=CNI-00-10aaa3a",
+            "checked_at": "2026-12-14T16:04:11Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.benzinga.com/markets/prediction-markets/26/10/62202607/jamie-dimon-ai-capital-crunch-rates?mod=mw_quote_news",
+            "checked_at": "2026-12-14T16:04:49Z",
+            "status": "ok"
+          },
+          {
+            "url": "https://www.kiplinger.com/business/what-2026-tech-leaders-have-said-about-an-ai-bubble",
+            "checked_at": "2026-12-14T16:04:50Z",
+            "status": "ok"
+          }
+        ],
+        "basis_switch": false,
+        "window": {
+          "start": "2026-10-15",
+          "end": "2026-12-14"
+        },
+        "queries": [
+          "December 2026 \"AI bubble\" \"overbuild\" \"Jamie Dimon\" \"Pichai\" Sam Altman Zuckerberg Nadella warnings exuberance November after:2026-10-14",
+          "\"AI bubble\" December 2026 CEO Dimon Zuckerberg Altman overbuilt irrational spending CEO after:2026-12-05 before:2026-12-15",
+          "after:2026-10-14 before:2026-12-15 \"Dimon\" \"AI\" bubble spending overbuild risk Jamie Dimon interview November 2026",
+          "Sam Altman Mark Zuckerberg bubble inevitable overbuild AI overinvestment 2026 November December December 7 after:2026-10-14 before:2026-12-15"
+        ],
+        "sources_checked": [
+          "https://www.microsoft.com/en-us/investor/events/fy-2027/latest-from-satya",
+          "https://ulisten.ai/channels/alex-kantrowitz/google-ceo-sundar-pichai-ais-infinite-possibilities-compute_F3ItSTZNtT0/transcript",
+          "https://www.aljazeera.com/economy/2026/12/14/fears-of-an-ai-bubble-have-waned-but-not-gone-away-as-2027-nears",
+          "https://www.latimes.com/business/story/2026-12-03/ai-backlash-has-arrived-silicon-valley-refuses-to-blink",
+          "https://www.cbsnews.com/news/ai-bubble-stocks-investors/?intcid=CNI-00-10aaa3a",
+          "https://www.benzinga.com/markets/prediction-markets/26/10/62202607/jamie-dimon-ai-capital-crunch-rates?mod=mw_quote_news",
+          "https://www.kiplinger.com/business/what-2026-tech-leaders-have-said-about-an-ai-bubble"
+        ],
+        "events": [
+          {
+            "date": "2026-10-20",
+            "url": "https://ulisten.ai/channels/alex-kantrowitz/google-ceo-sundar-pichai-ais-infinite-possibilities-compute_F3ItSTZNtT0/transcript",
+            "what": "Pichai discussed overbuilding under component constraints or a macro shock.",
+            "speaker": "Sundar Pichai"
+          },
+          {
+            "date": "2026-11-17",
+            "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/latest-from-satya",
+            "what": "Nadella described pockets of overbuilding alongside shortages.",
+            "speaker": "Satya Nadella"
+          }
+        ]
+      },
+      "rationale": "过去60天核到两项：10月20日皮查伊提到零部件瓶颈和宏观冲击下的过度建设风险，11月17日纳德拉承认部分地区建设过多。本周未找到另外三位的新合格表态，仍属局部担忧。"
+    }
+  },
+  "delivery": "queued_only; inspect Feishu Relay result",
+  "ledger_sha256": {
+    "nvda_commitments": "f7edaee0968669611be95084395e01a8a1efa9b56852b256c00d4906694d65cb",
+    "arr_ledger": "baac441f3dbb9ad8596e400765f1aefb0ea90313c9844999b68333e9f2da0382"
+  },
+  "status": "validated_release",
+  "issue_number": 37,
+  "as_of_date": "2026-12-14",
+  "latest_sha256": "11e1dc64e4ef4a396493b0796b64e99add913921cd11658d7ce649bf3be07d08",
+  "verdict_reasons": []
+}

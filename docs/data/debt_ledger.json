@@ -7,13 +7,13 @@
   },
   "last_full_recon": "2026-11-22",
   "ms_anchor": {
-    "numerator_usd_b": 753.9394625,
+    "numerator_usd_b": 755.4594625,
     "numerator_range_usd_b": [
-      753.9394625,
+      755.4594625,
       782.0
     ],
-    "as_of": "2026-12-06",
-    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B; the 2026-11-29 increment added $0.3219B. This week adds four non-overlapping signed/priced/completed facilities totaling $18.635B: Amazon $13.0B, CoreWeave $4.347B, Core Scientific $1.125B and AtlasEdge $0.163B, giving a current strict floor >$753.9394625B. The $782B cross-check remains unchanged because no full reconciliation is due this week.",
+    "as_of": "2026-12-14",
+    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B; the 2026-11-29 increment added $0.3219B. The 2026-12-06 update added four non-overlapping signed/priced/completed facilities totaling $18.635B: Amazon $13.0B, CoreWeave $4.347B, Core Scientific $1.125B and AtlasEdge $0.163B, giving a current strict floor >$753.9394625B. The $782B cross-check remains unchanged because no full reconciliation is due this week. The Dec 14 check adds $1.52B ($1.19B of Applied Digital net of the booked bridge, and $0.33B Edged upsize), lifting the strict floor to >$755.4594625B. Retain the separate $782B comparison until the next full reconciliation.",
     "offbs_spv_usd_b": 105,
     "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资"
   },
@@ -405,7 +405,25 @@
       "status": "completed_offering",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm",
       "note": "$13.0B aggregate principal of 0.75% convertible senior notes due 2030 completed December 4; estimated net proceeds $12.960B. The unexercised $2B initial-purchaser option is excluded."
+    },
+    {
+      "date": "2026-12-08",
+      "borrower": "Edged US (multi-asset project financing)",
+      "instrument": "project_finance",
+      "amount_usd_b": 0.33,
+      "status": "signed_facility_upsize",
+      "source_url": "https://www.prnewswire.com/news-releases/edged-us-secures-1-7-billion-in-new-financing-commitments-to-support-continued-platform-growth-302959858.html",
+      "note": "Only the explicit $330m multi-asset facility increase. Exclude the $395m revolver ceiling (prior utilization/size unclear), $950m letter of credit and optional expansion. Commitment, not cash drawn."
+    },
+    {
+      "date": "2026-12-11",
+      "borrower": "Applied Digital (APLD ComputeCo 4 / Delta Forge 1)",
+      "instrument": "secured_notes",
+      "amount_usd_b": 1.19,
+      "status": "completed_offering_net_of_booked_bridge",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
+      "note": "Closed $1.49B 8.50% senior secured 2031 notes at 95.607. Deduct the full $300m Delta Forge bridge already recorded Nov 23 because proceeds repay any balance. The $1.19B increment is non-overlapping principal, not cash proceeds or an assumption that the bridge was drawn."
     }
   ],
-  "ledger_note": "Incremental lower-bound deal ledger; not a replacement for the full-scope annual financing anchor. Total recorded amount $372.4474625B after the 2026-12-06 weekly increment."
+  "ledger_note": "Incremental lower-bound deal ledger, not a substitute for all-in annual issuance. Total recorded amount $373.9674625B at 2026-12-14."
 }
