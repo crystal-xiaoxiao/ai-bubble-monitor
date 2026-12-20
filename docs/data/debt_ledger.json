@@ -5,20 +5,23 @@
     "dedupe_rule": "borrower + amount 近似 + 公告日 ±7 天视为同一 deal，多篇报道只记一次",
     "coverage_note": "deals 为 2026 年内可公开追溯的大额 deal 流水（非完备清单，完备口径以 ms_anchor 为准）；单笔 ≥$10B 的新 deal 需同时写入 wow_changes 与飞书推送"
   },
-  "last_full_recon": "2026-11-22",
+  "last_full_recon": "2026-12-20",
   "ms_anchor": {
-    "numerator_usd_b": 755.4594625,
-    "numerator_range_usd_b": [
-      755.4594625,
-      782.0
-    ],
-    "as_of": "2026-12-14",
-    "source": "Federal Reserve November 2026 FSR reports >$680B of advanced-computing debt issuance through October. The 2026-11-22 reconciliation established a strict non-overlapping post-October bridge of $54.9825625B, for >$734.9825625B; the 2026-11-29 increment added $0.3219B. The 2026-12-06 update added four non-overlapping signed/priced/completed facilities totaling $18.635B: Amazon $13.0B, CoreWeave $4.347B, Core Scientific $1.125B and AtlasEdge $0.163B, giving a current strict floor >$753.9394625B. The $782B cross-check remains unchanged because no full reconciliation is due this week. The Dec 14 check adds $1.52B ($1.19B of Applied Digital net of the booked bridge, and $0.33B Edged upsize), lifting the strict floor to >$755.4594625B. Retain the separate $782B comparison until the next full reconciliation.",
+    "numerator_usd_b": 760.223025,
+    "as_of": "2026-12-20",
+    "source": "Federal Reserve November 13 FSR Box 2.2: >$680B 2026 advanced-computing debt issuance by October, trackable public, 144A, loans, securitizations and project finance; incomplete private placement coverage. Reconciled prior bridge $71.4594625B dated since Nov 1 + $4B SpaceX revision less $0.85B Cipher priced Oct 14 and $0.0746875B OD1 refinancing = $74.534775B. Add $5.68825B Corvex, Raylan and Sharon AI. $760.223025B is a conservative 2026 financing proxy with no assumed incremental late-December deals. It mixes issuance and financing commitments including $2.5B conditional mortgages and a $355M letter of credit; not drawn funds or a hard bound on net debt. Retire $782B cross-check: mixed years. https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf#page=31",
     "offbs_spv_usd_b": 105,
-    "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资"
+    "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资",
+    "source_url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf#page=31",
+    "post_october_bridge_usd_b": 80.223025,
+    "capex_vintage_sensitivity_pct": [
+      69.1112,
+      76.0223
+    ],
+    "offbs_spv_treatment": "Legacy contingent support listed separately; not an additional 2026 issuance flow. No lease rent or guarantee added over underlying borrowing."
   },
-  "capex_denominator_usd_b": 1000,
-  "denominator_note": "2026E comprehensive global AI investment about $1.0T from Goldman Sachs' August scope-matched estimate: public and private companies, non-hyperscalers and non-US investment are included; 2022 baseline capex is subtracted and financial leases are excluded where possible. Gartner's November $1.563T AI-infrastructure-spending forecast uses a wider vendor-spending taxonomy and is retained only as a non-additive scope cross-check.",
+  "capex_denominator_usd_b": 1100,
+  "denominator_note": "Goldman Sachs Research Nov 12 2026, reiterated in GSAM 2027 outlook: 2026 worldwide AI investment estimate $1.1T across US public, private and non-US companies; replaces Aug $1T vintage, same scope. Corporate guidance, sovereign projects and private commitments are not separate additions; investment is a proxy for infrastructure capex. https://am.gs.com/cms-assets/gsam-app/documents/insights/en/evergreen/am-2027-outlook.pdf?view=true",
   "deals": [
     {
       "date": "2026-04-15",
@@ -135,10 +138,12 @@
       "date": "2026-08-20",
       "borrower": "Broadcom (AI chip financing for Anthropic/OpenAI)",
       "instrument": "private_credit",
-      "amount_usd_b": 60,
-      "status": "in_market_unpriced",
-      "note": "2026-10-12核实10/2 Bloomberg转载：同一8月Anthropic及其他客户芯片融资推进为$60B，$42B高级+$18B次级，尚未宣布/最终定价；将原$70B指示规模下修，不作为新的$60B deal重复计入。",
-      "source_url": "https://www.moneycontrol.com/news/business/broadcom-seeks-60-billion-for-ai-chips-as-anthropic-races-to-expand-computing-power-14043293.html"
+      "amount_usd_b": 63,
+      "status": "committed_spv_package",
+      "note": "Oct 26 financing partners announced $63B of committed SPV financing for Anthropic Broadcom racks. Treat as superseding the indicative $60B on the original record (+$3B), not another $63B. First-lien support and syndication are not separate loans. Pre-November, not a weekly deal or incremental to Fed.",
+      "source_url": "https://investors.broadcom.com/news-releases/news-release-details/bank-america-blackstone-citi-and-morgan-stanley-announce",
+      "date_basis": "original_record_key_not_commitment_date",
+      "commitment_date": "2026-10-26"
     },
     {
       "date": "2026-09-02",
@@ -235,8 +240,10 @@
       "borrower": "Cipher Digital (Barber Lake funding)",
       "instrument": "convertible",
       "amount_usd_b": 0.85,
-      "source_url": "https://ciphermining.gcs-web.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd",
-      "note": "$850M 0.000% convertible senior notes due 2032 completed; proceeds fund additional Barber Lake equity investment. Current-week new deal, below $10B."
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000119312526421035/d77312dex991.htm",
+      "note": "Oct 14 pricing of $850m 0% notes due 2032; Nov 2 was the Q3 completion update. Retain original ledger key and face, remove from post-October bridge.",
+      "date_basis": "original_record_key_not_pricing_date",
+      "actual_pricing_date": "2026-10-14"
     },
     {
       "date": "2026-11-09",
@@ -348,9 +355,9 @@
       "borrower": "ChronoScale OD1 JV",
       "instrument": "loan",
       "amount_usd_b": 0.0746875,
-      "status": "closed",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226053103/form8-ka.htm",
-      "note": "$74.6875M external Macquarie term loan entered at the November 18 contribution closing. The separate $220M sponsor convertible note automatically converts into JV equity and is excluded to avoid treating sponsor equity funding as external AI debt."
+      "status": "closed_refinancing",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226056424/form424b3.htm",
+      "note": "Nov 18 OD1 closed $74.6875m external term loan from Macquarie to repay existing Macquarie claims on STN and affiliates. Retain as gross issuance only, no extra net debt in bridge; $220m sponsor convertible excluded."
     },
     {
       "date": "2026-11-23",
@@ -423,7 +430,219 @@
       "status": "completed_offering_net_of_booked_bridge",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
       "note": "Closed $1.49B 8.50% senior secured 2031 notes at 95.607. Deduct the full $300m Delta Forge bridge already recorded Nov 23 because proceeds repay any balance. The $1.19B increment is non-overlapping principal, not cash proceeds or an assumption that the bridge was drawn."
+    },
+    {
+      "date": "2026-12-11",
+      "borrower": "Corvex Duo LLC (GPU Finance / USD.AI)",
+      "instrument": "loan",
+      "amount_usd_b": 0.03825,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1734750/000121390026130574/ea0315771-8k_corvex.htm",
+      "status": "funded_into_escrow",
+      "note": "Dec 11 executed facility; Dec 14 Series A $38.25m principal in escrow at 15%, three years. Supersedes indicative $38m; exclude customer contract and future series.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "weekly_disclosure",
+      "escrow_date": "2026-12-14"
+    },
+    {
+      "date": "2026-12-14",
+      "borrower": "Oracle (supplier equipment facility)",
+      "instrument": "loan",
+      "amount_usd_b": 15.7,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+      "status": "committed_undrawn_at_nov30",
+      "note": "Date is earnings disclosure, not signing. Signed in Sep-Nov FY27 Q2; equipment-secured $15.7B cap, optional usage, 5.5%, five years; no balance Nov 30. Separate from $10B notes. Do not add $110B combined prepayments/vendor finance or infer supplier identity; date uncertain vs Fed Oct cut.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "weekly_disclosure",
+      "date_basis": "earnings_disclosure_only",
+      "agreement_window": [
+        "2026-09-01",
+        "2026-11-30"
+      ],
+      "drawn_at_20261130_usd_b": 0
+    },
+    {
+      "date": "2026-12-16",
+      "borrower": "Raylan Finance LLC (TeraWulf / Justified)",
+      "instrument": "bond",
+      "amount_usd_b": 5.25,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm",
+      "status": "priced_not_closed",
+      "note": "Priced Dec 16 at 97.5; 10.25% senior secured 2031 for Hawesville KY. Face not cash. Dec 28 expected closing; tenant interest support is not additional debt.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "weekly_disclosure",
+      "date_basis": "pricing",
+      "expected_close": "2026-12-28"
+    },
+    {
+      "date": "2026-12-18",
+      "borrower": "Sharon AI (Brookfield second GPU SPV)",
+      "instrument": "spv_jv",
+      "amount_usd_b": 0.4,
+      "source_url": "https://sharonai.com/press-releases/sharon-ai-secures-us400-million-gpu-backed-debt-facility-with-brookfield/",
+      "status": "committed",
+      "note": "Second USD 400m secured GPU facility for Sydney; separate from Oct 1 $356m first SPV. Not claiming draw. Signed Dec 17, $150m and $250m sub-limits; see https://www.sec.gov/Archives/edgar/data/2068385/000149315226057289/form8-k.htm",
+      "recorded_at": "2026-12-20",
+      "addition_type": "weekly_disclosure",
+      "date_basis": "announcement",
+      "signed_date": "2026-12-17"
+    },
+    {
+      "date": "2026-11-20",
+      "borrower": "MSC 2026-ROYL (Kansas City 24 MW) [历史补录 11-20]",
+      "instrument": "abs",
+      "amount_usd_b": 0.165,
+      "source_url": "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/CREFC_CMBS_ACMBS_and_Data_Center_New_Issue_Weekly_12_14_2026.aspx",
+      "status": "priced_gross_only",
+      "note": "CREFC Dec 14 retroactively confirmed Nov 20 SASB pricing. Gross $165m not identifiable net growth; exclude from strict bridge.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-02-12",
+      "borrower": "Nscale (European GPU clusters) [历史补录 02-12]",
+      "instrument": "loan",
+      "amount_usd_b": 1.4,
+      "source_url": "https://www.nscale.com/press-releases/nscale-signs-1-4bn-delayed-draw-term-loan",
+      "status": "signed",
+      "note": "GPU DDTL covering Norway, Portugal, Iceland and UK; not equity or cash draw.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-05-11",
+      "borrower": "Nscale (Narvik campus) [历史补录 05-11]",
+      "instrument": "loan",
+      "amount_usd_b": 0.79,
+      "source_url": "https://www.nscale.com/press-releases/nscale-secures-790-million-norway",
+      "status": "committed",
+      "note": "Distinct campus bank financing; exclude $790m uncommitted accordion. Nscale separately identifies Feb GPU DDTL.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-07-07",
+      "borrower": "Nscale (corporate RCF) [历史补录 07-07]",
+      "instrument": "loan",
+      "amount_usd_b": 0.9,
+      "source_url": "https://www.nscale.com/press-releases/revolving-credit-facility",
+      "status": "closed_facility",
+      "note": "Corporate revolver limit; no assumed utilization.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-08-31",
+      "borrower": "Nscale (Ward County TX) [历史补录 08-31]",
+      "instrument": "loan",
+      "amount_usd_b": 1.85,
+      "source_url": "https://www.nscale.com/press-releases/nscale-3-billion-delayed-draw-term-loans",
+      "status": "closed_facility",
+      "note": "Texas GPU DDTL cap. Distinct from Madison; no additional $3B aggregate.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-08-31",
+      "borrower": "Nscale (Madison NC) [历史补录 08-31]",
+      "instrument": "loan",
+      "amount_usd_b": 1.2,
+      "source_url": "https://www.nscale.com/press-releases/nscale-3-billion-delayed-draw-term-loans",
+      "status": "closed_facility",
+      "note": "North Carolina site and GPU DDTL cap. Distinct from Ward County, not Monarch WV.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-09-25",
+      "borrower": "Nscale (pre-IPO convertible notes) [历史补录 09-25]",
+      "instrument": "loan",
+      "amount_usd_b": 3.36,
+      "source_url": "https://www.nscale.com/press-releases/pre-ipo-convertible-financing",
+      "status": "committed_convertible",
+      "note": "$2.36B initial tranche plus $1B NVIDIA commitment, not assuming subsequent draw. Converts automatically at IPO. Do not add separately.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-03-30",
+      "borrower": "CoreWeave (CCAC VIII DDTL 4.0) [历史补录 03-30]",
+      "instrument": "loan",
+      "amount_usd_b": 8.5,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/crwv-20260330.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. MUFG; capacity, initially ~7.5 then 8.5 on stabilization, not drawn principal.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-04-14",
+      "borrower": "CoreWeave (9.75% notes 2031) [历史补录 04-14]",
+      "instrument": "bond",
+      "amount_usd_b": 1.75,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000183/crwv-20260416.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. Initial principal.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-04-21",
+      "borrower": "CoreWeave (9.75% additional 2031) [历史补录 04-21]",
+      "instrument": "bond",
+      "amount_usd_b": 1,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000183/crwv-20260416.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. Incremental tap only; total $2.75bn.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-04-14",
+      "borrower": "CoreWeave (1.75% convertible 2032) [历史补录 04-14]",
+      "instrument": "bond",
+      "amount_usd_b": 4,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/exhibit43.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. Face amount confirmed by June indenture definitions.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-05-15",
+      "borrower": "CoreWeave (DDTL 5.0) [历史补录 05-15]",
+      "instrument": "loan",
+      "amount_usd_b": 3.1,
+      "source_url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-3-1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing/",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. Signed May 15, announced May 18; capacity.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-06-18",
+      "borrower": "CoreWeave (9.625% USD 2032) [历史补录 06-18]",
+      "instrument": "bond",
+      "amount_usd_b": 1.25,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. Face; Q2 filing exhibit 4.6.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-06-18",
+      "borrower": "CoreWeave (8.5% EUR 2032) [历史补录 06-18]",
+      "instrument": "bond",
+      "amount_usd_b": 2.2922,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. EUR2bn x ECB June 18 1.1461 USD/EUR. Q2 filing exhibit 4.8.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-08-07",
+      "borrower": "CoreWeave (DDTL 5.5) [历史补录 08-07]",
+      "instrument": "loan",
+      "amount_usd_b": 2.6,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm",
+      "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. JPM; capacity.",
+      "recorded_at": "2026-12-20",
+      "addition_type": "historical_catch_up"
     }
   ],
-  "ledger_note": "Incremental lower-bound deal ledger, not a substitute for all-in annual issuance. Total recorded amount $373.9674625B at 2026-12-14."
+  "ledger_note": "68 disclosed 2026 items totaling $432.5129125B through Dec 20. Partial gross face/commitment ledger including separately labeled historical additions, not net borrowing. Exclude overlaps and refinancings from incremental bridge, not from historical record. Only add a later facility upsize or repricing delta. Oracle Q2 signing date unresolved; do not rebook on draw."
 }
