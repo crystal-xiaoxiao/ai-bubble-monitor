@@ -2,24 +2,24 @@
   "_meta": {
     "purpose": "GitHub Actions 每周六 13:23、周日 15:23 UTC 机械抓取的原始数据，供 routine 优先取用。routine 判定规则：_meta.fetched_at 距今 <3 天 且 对应 sources.*.status==\"ok\" 才可用；否则该指标按 INDICATORS.md 的备源链处理。partial = 数据可用但有缺口，须结合 error 字段人工判读。",
     "schema_version": 1,
-    "fetched_at": "2026-12-20T19:26:00.881Z",
-    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/50669329974"
+    "fetched_at": "2026-12-26T18:12:40.450Z",
+    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/51987848768"
   },
   "sources": {
     "insider_sell_buy": {
       "status": "ok",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-26",
       "window": {
-        "start": "2026-11-20",
-        "end": "2026-12-20"
+        "start": "2026-11-26",
+        "end": "2026-12-26"
       },
-      "summary": "12 家 30 日（2026-11-20~2026-12-20）：卖出 $421.4M / 买入 $122.7M，比值 3.4x（Form 4 公开市场 S/P 口径，共 174 份）",
+      "summary": "12 家 30 日（2026-11-26~2026-12-26）：卖出 $338.0M / 买入 $0.3M，比值 1174.8x（买盘近零，比值对分母极敏感）（Form 4 公开市场 S/P 口径，共 141 份）",
       "data": {
-        "sell_usd": 421399047,
-        "buy_usd": 122673573,
-        "ratio": 3.4,
-        "zero_buy": false,
-        "form4_count": 174,
+        "sell_usd": 338045403,
+        "buy_usd": 287754,
+        "ratio": 1174.8,
+        "zero_buy": true,
+        "form4_count": 141,
         "skipped_no_price": 0,
         "skipped_amendments": 0,
         "skipped_ad_mismatch": 0,
@@ -31,34 +31,34 @@
             "form4_count": 14
           },
           "AVGO": {
-            "sell_usd": 250006223,
+            "sell_usd": 276211996,
             "buy_usd": 0,
-            "form4_count": 4
+            "form4_count": 8
           },
           "AMD": {
             "sell_usd": 23771272,
             "buy_usd": 0,
-            "form4_count": 16
+            "form4_count": 5
           },
           "MSFT": {
             "sell_usd": 0,
             "buy_usd": 0,
-            "form4_count": 28
+            "form4_count": 27
           },
           "GOOGL": {
             "sell_usd": 23917,
             "buy_usd": 0,
-            "form4_count": 24
+            "form4_count": 22
           },
           "META": {
-            "sell_usd": 3747521,
+            "sell_usd": 3930771,
             "buy_usd": 0,
-            "form4_count": 19
+            "form4_count": 8
           },
           "AMZN": {
-            "sell_usd": 16854751,
+            "sell_usd": 254520,
             "buy_usd": 0,
-            "form4_count": 15
+            "form4_count": 8
           },
           "ORCL": {
             "sell_usd": 0,
@@ -67,23 +67,23 @@
           },
           "TSM": {
             "sell_usd": 0,
-            "buy_usd": 420054,
-            "form4_count": 32
+            "buy_usd": 287754,
+            "form4_count": 33
           },
           "MU": {
-            "sell_usd": 0,
+            "sell_usd": 3916185,
             "buy_usd": 0,
-            "form4_count": 0
+            "form4_count": 1
           },
           "ARM": {
             "sell_usd": 0,
             "buy_usd": 0,
-            "form4_count": 7
+            "form4_count": 1
           },
           "PLTR": {
-            "sell_usd": 122042136,
-            "buy_usd": 122253519,
-            "form4_count": 13
+            "sell_usd": 24983516,
+            "buy_usd": 0,
+            "form4_count": 12
           }
         }
       },
@@ -92,44 +92,44 @@
     },
     "token_volume": {
       "status": "ok",
-      "as_of": "2026-12-19",
-      "summary": "OpenRouter 官方 API：近 30 日 1149.6T tokens，前 30 日 945.3T，MoM +21.6%（全平台 top50+other 口径，数据截至 2026-12-19）",
+      "as_of": "2026-12-25",
+      "summary": "OpenRouter 官方 API：近 30 日 1155.4T tokens，前 30 日 1015.3T，MoM +13.8%（全平台 top50+other 口径，数据截至 2026-12-25）",
       "data": {
-        "last30_tokens": 1149589737896692,
-        "prev30_tokens": 945281007032008,
-        "last30_tokens_t": 1149.6,
-        "prev30_tokens_t": 945.3,
-        "mom_pct": 21.6,
-        "last_data_date": "2026-12-19",
+        "last30_tokens": 1155416753958809,
+        "prev30_tokens": 1015332192046743,
+        "last30_tokens_t": 1155.4,
+        "prev30_tokens_t": 1015.3,
+        "mom_pct": 13.8,
+        "last_data_date": "2026-12-25",
         "days_covered": 70,
         "daily_tail": [
           {
-            "date": "2026-12-13",
-            "tokens_t": 31.1
-          },
-          {
-            "date": "2026-12-14",
-            "tokens_t": 38.6
-          },
-          {
-            "date": "2026-12-15",
-            "tokens_t": 46.2
-          },
-          {
-            "date": "2026-12-16",
-            "tokens_t": 53.1
-          },
-          {
-            "date": "2026-12-17",
-            "tokens_t": 58.6
-          },
-          {
-            "date": "2026-12-18",
-            "tokens_t": 48.7
-          },
-          {
             "date": "2026-12-19",
             "tokens_t": 35.3
+          },
+          {
+            "date": "2026-12-20",
+            "tokens_t": 32.2
+          },
+          {
+            "date": "2026-12-21",
+            "tokens_t": 38.1
+          },
+          {
+            "date": "2026-12-22",
+            "tokens_t": 46.5
+          },
+          {
+            "date": "2026-12-23",
+            "tokens_t": 40.4
+          },
+          {
+            "date": "2026-12-24",
+            "tokens_t": 39.1
+          },
+          {
+            "date": "2026-12-25",
+            "tokens_t": 40.9
           }
         ]
       },
@@ -138,48 +138,48 @@
     },
     "top5_weight": {
       "status": "ok",
-      "as_of": "2026-12-20",
-      "summary": "前 5 单类权重合计 24.63%（AAPL 7.38 / NVDA 5.09 / MSFT 5.05 / AMZN 4.3 / AVGO 2.81）；含 Alphabet 双类约 24.63%；top10 36.73%",
+      "as_of": "2026-12-26",
+      "summary": "前 5 单类权重合计 24.71%（AAPL 7.41 / MSFT 5.11 / NVDA 5.02 / AMZN 4.37 / AVGO 2.8）；含 Alphabet 双类约 24.71%；top10 36.9%",
       "data": {
-        "top5_single_class_pct": 24.63,
-        "top5_with_dual_class_pct": 24.63,
-        "top10_pct": 36.73,
+        "top5_single_class_pct": 24.71,
+        "top5_with_dual_class_pct": 24.71,
+        "top10_pct": 36.9,
         "constituents": [
           {
             "symbol": "AAPL",
-            "weight_pct": 7.38
-          },
-          {
-            "symbol": "NVDA",
-            "weight_pct": 5.09
+            "weight_pct": 7.41
           },
           {
             "symbol": "MSFT",
-            "weight_pct": 5.05
+            "weight_pct": 5.11
+          },
+          {
+            "symbol": "NVDA",
+            "weight_pct": 5.02
           },
           {
             "symbol": "AMZN",
-            "weight_pct": 4.3
+            "weight_pct": 4.37
           },
           {
             "symbol": "AVGO",
-            "weight_pct": 2.81
+            "weight_pct": 2.8
           },
           {
             "symbol": "META",
-            "weight_pct": 2.74
+            "weight_pct": 2.78
           },
           {
             "symbol": "GOOGL",
-            "weight_pct": 2.68
+            "weight_pct": 2.73
           },
           {
             "symbol": "GOOG",
-            "weight_pct": 2.5
+            "weight_pct": 2.55
           },
           {
             "symbol": "TSLA",
-            "weight_pct": 2.34
+            "weight_pct": 2.29
           },
           {
             "symbol": "BRK.B",
@@ -192,31 +192,31 @@
     },
     "hy_oas": {
       "status": "ok",
-      "as_of": "2026-12-17",
-      "summary": "FRED BAMLH0A0HYM2 = 371 bps（观测日 2026-12-17）",
+      "as_of": "2026-12-23",
+      "summary": "FRED BAMLH0A0HYM2 = 355 bps（观测日 2026-12-23）",
       "data": {
-        "oas_bps": 371,
-        "obs_date": "2026-12-17",
+        "oas_bps": 355,
+        "obs_date": "2026-12-23",
         "recent": [
+          {
+            "date": "2026-12-23",
+            "bps": 355
+          },
+          {
+            "date": "2026-12-22",
+            "bps": 358
+          },
+          {
+            "date": "2026-12-21",
+            "bps": 357
+          },
+          {
+            "date": "2026-12-18",
+            "bps": 365
+          },
           {
             "date": "2026-12-17",
             "bps": 371
-          },
-          {
-            "date": "2026-12-16",
-            "bps": 389
-          },
-          {
-            "date": "2026-12-15",
-            "bps": 391
-          },
-          {
-            "date": "2026-12-14",
-            "bps": 385
-          },
-          {
-            "date": "2026-12-11",
-            "bps": 380
           }
         ]
       },
@@ -225,77 +225,85 @@
     },
     "frontier_eci": {
       "status": "ok",
-      "as_of": "2026-12-11",
-      "summary": "Epoch ECI SOTA GPT-6.3 Astra 174.7（2026-12-11）；90 天增幅 5.56；过去一年季均增幅 4.335",
+      "as_of": "2026-12-21",
+      "summary": "Epoch ECI SOTA GPT-Ada 177.25（2026-12-21）；90 天增幅 7.82；过去一年季均增幅 5.01",
       "data": {
         "basis": "Epoch ECI rolling maximum by model release date; historical cutoffs reconstructed from the same download",
-        "cutoff_date": "2026-12-20",
+        "cutoff_date": "2026-12-26",
         "baseline_cutoffs": {
-          "90d": "2026-09-21",
-          "180d": "2026-06-23",
-          "365d": "2025-12-20"
+          "90d": "2026-09-27",
+          "180d": "2026-06-29",
+          "365d": "2025-12-26"
         },
         "current_sota": {
-          "model": "GPT-6.3 Astra",
-          "eci": 174.7,
-          "eci_ci_low": 171.04,
-          "eci_ci_high": 178.85,
-          "date": "2026-12-11",
+          "model": "GPT-Ada",
+          "eci": 177.25,
+          "eci_ci_low": 172.55,
+          "eci_ci_high": 182.73,
+          "date": "2026-12-21",
           "organization": "OpenAI"
         },
         "sota_90d_ago": {
           "model": "GPT-6 Astra",
-          "eci": 169.14,
-          "eci_ci_low": 166.38,
-          "eci_ci_high": 172.22,
+          "eci": 169.43,
+          "eci_ci_low": 166.37,
+          "eci_ci_high": 172.84,
           "date": "2026-09-03",
           "organization": "OpenAI"
         },
         "sota_180d_ago": {
           "model": "Claude Fable 5",
-          "eci": 164.02,
-          "eci_ci_low": 161.74,
-          "eci_ci_high": 166.6,
+          "eci": 163.62,
+          "eci_ci_low": 161.18,
+          "eci_ci_high": 166.31,
           "date": "2026-06-09",
           "organization": "Anthropic"
         },
         "sota_365d_ago": {
           "model": "GPT-5.2 Pro",
-          "eci": 157.36,
-          "eci_ci_low": 155.17,
+          "eci": 157.21,
+          "eci_ci_low": 154.89,
           "eci_ci_high": 159.72,
           "date": "2025-12-11",
           "organization": "OpenAI"
         },
-        "gain_90d": 5.56,
-        "gain_previous_90d": 5.12,
-        "gain_1y": 17.34,
-        "avg_quarterly_gain_1y": 4.335,
-        "gain_90d_to_quarterly_1y_ratio": 1.282584,
+        "gain_90d": 7.82,
+        "gain_previous_90d": 5.81,
+        "gain_1y": 20.04,
+        "avg_quarterly_gain_1y": 5.01,
+        "gain_90d_to_quarterly_1y_ratio": 1.560878,
         "frontier_entrants_90d": [
           {
             "model": "Claude Fable 5.2",
-            "eci": 172.51,
-            "eci_ci_low": 169.33,
-            "eci_ci_high": 176.05,
+            "eci": 172.09,
+            "eci_ci_low": 168.64,
+            "eci_ci_high": 175.92,
             "date": "2026-11-09",
             "organization": "Anthropic"
           },
           {
             "model": "GPT-6.3 Astra",
-            "eci": 174.7,
-            "eci_ci_low": 171.04,
-            "eci_ci_high": 178.85,
+            "eci": 174.66,
+            "eci_ci_low": 170.54,
+            "eci_ci_high": 179.24,
             "date": "2026-12-11",
+            "organization": "OpenAI"
+          },
+          {
+            "model": "GPT-Ada",
+            "eci": 177.25,
+            "eci_ci_low": 172.55,
+            "eci_ci_high": 182.73,
+            "date": "2026-12-21",
             "organization": "OpenAI"
           }
         ],
-        "models_covered": 273,
+        "models_covered": 292,
         "models_missing_confidence_intervals": 2,
         "models_missing_organization": 16,
         "future_models_excluded": 0,
         "earliest_model_date": "2023-02-24",
-        "latest_model_date": "2026-12-17"
+        "latest_model_date": "2026-12-21"
       },
       "source": "https://epoch.ai/data/benchmark_data.zip",
       "error": null
