@@ -2,24 +2,24 @@
   "_meta": {
     "purpose": "GitHub Actions 每周六 13:23、周日 15:23 UTC 机械抓取的原始数据，供 routine 优先取用。routine 判定规则：_meta.fetched_at 距今 <3 天 且 对应 sources.*.status==\"ok\" 才可用；否则该指标按 INDICATORS.md 的备源链处理。partial = 数据可用但有缺口，须结合 error 字段人工判读。",
     "schema_version": 1,
-    "fetched_at": "2026-12-26T18:12:40.450Z",
-    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/51987848768"
+    "fetched_at": "2026-12-27T19:54:32.334Z",
+    "workflow_run": "https://github.com/crystal-xiaoxiao/ai-bubble-monitor/actions/runs/52162811477"
   },
   "sources": {
     "insider_sell_buy": {
       "status": "ok",
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "window": {
-        "start": "2026-11-26",
-        "end": "2026-12-26"
+        "start": "2026-11-27",
+        "end": "2026-12-27"
       },
-      "summary": "12 家 30 日（2026-11-26~2026-12-26）：卖出 $338.0M / 买入 $0.3M，比值 1174.8x（买盘近零，比值对分母极敏感）（Form 4 公开市场 S/P 口径，共 141 份）",
+      "summary": "12 家 30 日（2026-11-27~2026-12-27）：卖出 $338.0M / 买入 $0.3M，比值 1174.8x（买盘近零，比值对分母极敏感）（Form 4 公开市场 S/P 口径，共 137 份）",
       "data": {
         "sell_usd": 338045403,
         "buy_usd": 287754,
         "ratio": 1174.8,
         "zero_buy": true,
-        "form4_count": 141,
+        "form4_count": 137,
         "skipped_no_price": 0,
         "skipped_amendments": 0,
         "skipped_ad_mismatch": 0,
@@ -38,7 +38,7 @@
           "AMD": {
             "sell_usd": 23771272,
             "buy_usd": 0,
-            "form4_count": 5
+            "form4_count": 4
           },
           "MSFT": {
             "sell_usd": 0,
@@ -53,7 +53,7 @@
           "META": {
             "sell_usd": 3930771,
             "buy_usd": 0,
-            "form4_count": 8
+            "form4_count": 5
           },
           "AMZN": {
             "sell_usd": 254520,
@@ -92,21 +92,17 @@
     },
     "token_volume": {
       "status": "ok",
-      "as_of": "2026-12-25",
-      "summary": "OpenRouter 官方 API：近 30 日 1155.4T tokens，前 30 日 1015.3T，MoM +13.8%（全平台 top50+other 口径，数据截至 2026-12-25）",
+      "as_of": "2026-12-26",
+      "summary": "OpenRouter 官方 API：近 30 日 1156.9T tokens，前 30 日 1025.5T，MoM +12.8%（全平台 top50+other 口径，数据截至 2026-12-26）",
       "data": {
-        "last30_tokens": 1155416753958809,
-        "prev30_tokens": 1015332192046743,
-        "last30_tokens_t": 1155.4,
-        "prev30_tokens_t": 1015.3,
-        "mom_pct": 13.8,
-        "last_data_date": "2026-12-25",
+        "last30_tokens": 1156911303751304,
+        "prev30_tokens": 1025515455355284,
+        "last30_tokens_t": 1156.9,
+        "prev30_tokens_t": 1025.5,
+        "mom_pct": 12.8,
+        "last_data_date": "2026-12-26",
         "days_covered": 70,
         "daily_tail": [
-          {
-            "date": "2026-12-19",
-            "tokens_t": 35.3
-          },
           {
             "date": "2026-12-20",
             "tokens_t": 32.2
@@ -130,6 +126,10 @@
           {
             "date": "2026-12-25",
             "tokens_t": 40.9
+          },
+          {
+            "date": "2026-12-26",
+            "tokens_t": 38.7
           }
         ]
       },
@@ -138,7 +138,7 @@
     },
     "top5_weight": {
       "status": "ok",
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "summary": "前 5 单类权重合计 24.71%（AAPL 7.41 / MSFT 5.11 / NVDA 5.02 / AMZN 4.37 / AVGO 2.8）；含 Alphabet 双类约 24.71%；top10 36.9%",
       "data": {
         "top5_single_class_pct": 24.71,
@@ -229,11 +229,11 @@
       "summary": "Epoch ECI SOTA GPT-Ada 177.25（2026-12-21）；90 天增幅 7.82；过去一年季均增幅 5.01",
       "data": {
         "basis": "Epoch ECI rolling maximum by model release date; historical cutoffs reconstructed from the same download",
-        "cutoff_date": "2026-12-26",
+        "cutoff_date": "2026-12-27",
         "baseline_cutoffs": {
-          "90d": "2026-09-27",
-          "180d": "2026-06-29",
-          "365d": "2025-12-26"
+          "90d": "2026-09-28",
+          "180d": "2026-06-30",
+          "365d": "2025-12-27"
         },
         "current_sota": {
           "model": "GPT-Ada",
