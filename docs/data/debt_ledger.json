@@ -7,18 +7,24 @@
   },
   "last_full_recon": "2026-12-20",
   "ms_anchor": {
-    "numerator_usd_b": 760.223025,
-    "as_of": "2026-12-20",
-    "source": "Federal Reserve November 13 FSR Box 2.2: >$680B 2026 advanced-computing debt issuance by October, trackable public, 144A, loans, securitizations and project finance; incomplete private placement coverage. Reconciled prior bridge $71.4594625B dated since Nov 1 + $4B SpaceX revision less $0.85B Cipher priced Oct 14 and $0.0746875B OD1 refinancing = $74.534775B. Add $5.68825B Corvex, Raylan and Sharon AI. $760.223025B is a conservative 2026 financing proxy with no assumed incremental late-December deals. It mixes issuance and financing commitments including $2.5B conditional mortgages and a $355M letter of credit; not drawn funds or a hard bound on net debt. Retire $782B cross-check: mixed years. https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf#page=31",
+    "numerator_usd_b": 760.785621681,
+    "as_of": "2026-12-27",
+    "source": "Federal Reserve November 13 FSR Box 2.2: >$680B 2026 advanced-computing debt issuance by October, trackable public, 144A, loans, securitizations and project finance; incomplete private placement coverage. Reconciled prior bridge $71.4594625B dated since Nov 1 + $4B SpaceX revision less $0.85B Cipher priced Oct 14 and $0.0746875B OD1 refinancing = $74.534775B. Add $5.68825B Corvex, Raylan and Sharon AI. $760.223025B is a conservative 2026 financing proxy with no assumed incremental late-December deals. It mixes issuance and financing commitments including $2.5B conditional mortgages and a $355M letter of credit; not drawn funds or a hard bound on net debt. Retire $782B cross-check: mixed years. https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf#page=31 Dec 27: public reports of $0.560614B (Duos note principal plus CtrlS/Yotta bank financing, not a draw measure). Add $0.001983B historical GPU tranche omitted from Nov. WhiteFiber draw, BXDCT/JAN and Blackstone closing not additive. CtrlS/Yotta included on first disclosed expansion funding date, exact signing dates unknown; excluding both gives 69.1163%. Keep broad coverage of facilities and issued debt and the November GS $1.1T denominator.",
     "offbs_spv_usd_b": 105,
     "offbs_spv_note": "Oracle (Abilene $10B 债/德州威州 Vantage $38B/新墨西哥 $18B)、xAI GPU SPV、CoreWeave-OpenAI SPV、Meta 外部算力承诺、**Nvidia-OpenAI 俄亥俄融资担保「最多 $105B」（2026-08-17 SEC 文件；由此前传闻的 $250B 正式下修，初期 4.25GW + 3.75GW 选择权，SB Energy 建设、OpenAI 20 年租约、2028 年起分期上线）**——Blue Owl/PIMCO/BlackRock/Apollo/JPM 出资",
     "source_url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf#page=31",
-    "post_october_bridge_usd_b": 80.223025,
+    "post_october_bridge_usd_b": 80.785621681,
     "capex_vintage_sensitivity_pct": [
-      69.1112,
-      76.0223
+      69.1623,
+      76.0786
     ],
-    "offbs_spv_treatment": "Legacy contingent support listed separately; not an additional 2026 issuance flow. No lease rent or guarantee added over underlying borrowing."
+    "offbs_spv_treatment": "Legacy contingent support listed separately; not an additional 2026 issuance flow. No lease rent or guarantee added over underlying borrowing.",
+    "weekly_sources": [
+      "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001654/duot_8k.htm",
+      "https://www.livemint.com/news/ctrls-yotta-raise-over-500-million-data-center-loans-11797931307342.html",
+      "https://www.livemint.com/news/ctrls-yotta-raise-over-500-million-data-center-loans-11797931307342.html",
+      "https://uniserve.com/about/newsroom/press-coverage/uniserve-announces-4-million-loan-financing-update-and-exercise-of-warrants"
+    ]
   },
   "capex_denominator_usd_b": 1100,
   "denominator_note": "Goldman Sachs Research Nov 12 2026, reiterated in GSAM 2027 outlook: 2026 worldwide AI investment estimate $1.1T across US public, private and non-US companies; replaces Aug $1T vintage, same scope. Corporate guidance, sovereign projects and private commitments are not separate additions; investment is a proxy for infrastructure capex. https://am.gs.com/cms-assets/gsam-app/documents/insights/en/evergreen/am-2027-outlook.pdf?view=true",
@@ -283,7 +289,11 @@
       "instrument": "loan",
       "amount_usd_b": 0.3,
       "source_url": "https://www.sec.gov/Archives/edgar/data/2062693/000121390026112432/ea0262603-8k_whitefiber.htm",
-      "note": "$300M financing commitments for the NC-1 AI data-center project; current-week deal."
+      "note": "Dec 22 funding: $200M drawn against the original $300M commitment, $100M undrawn. No new principal.",
+      "status": "partially_drawn",
+      "draw_date": "2026-12-22",
+      "draw_source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm",
+      "drawn_usd_b": 0.2
     },
     {
       "date": "2026-11-05",
@@ -346,9 +356,11 @@
       "borrower": "Blackstone Digital Infrastructure Trust / AWS joint ventures",
       "instrument": "mortgage",
       "amount_usd_b": 2.5,
-      "status": "conditional_commitment",
+      "status": "closed",
       "source_url": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm",
-      "note": "Debt commitment letters obtained for approximately $2.5B of new non-recourse mortgages on two AWS-leased campuses. Signed lender commitments, subject to closing conditions and not represented as drawn."
+      "note": "Dec 18 closing confirmed in 8-K: original principal $2.5B across Indiana and Mississippi. Replaces conditional wording only. BXDCT 2026-JAN $720M on Canton campus is not additive.",
+      "closing_date": "2026-12-18",
+      "closing_source": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526503991/d260172dex993.htm"
     },
     {
       "date": "2026-11-18",
@@ -642,7 +654,65 @@
       "note": "2026-12-20 historical catch-up; inside October anchor window, not new this week. JPM; capacity.",
       "recorded_at": "2026-12-20",
       "addition_type": "historical_catch_up"
+    },
+    {
+      "date": "2026-12-21",
+      "borrower": "Duos Technologies Group (20 MW campus)",
+      "instrument": "bridge_note",
+      "amount_usd_b": 0.054094,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001654/duot_8k.htm",
+      "status": "issued_with_conditional_escrow",
+      "note": "SEC Exhibit 10.2: full $54.094M principal outstanding even in escrow. $50M purchase price plus $4.054M OID and $40k expense. $30M at closing, $20M in three conditional tranches ($5M/$5M/$10M), not assumed drawn. No double count for the $127M customer order.",
+      "recorded_at": "2026-12-27",
+      "principal_usd": 54094000,
+      "purchase_price_usd": 50000000,
+      "issued_at_close_usd": 30000000,
+      "conditional_escrow_usd": 20000000,
+      "contract_url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001654/ex10x2.htm",
+      "announcement_url": "https://ir.duostechnologies.com/news-events/press-releases/detail/864/duos-technologies-closed-50-million-non-dilutive-bridge"
+    },
+    {
+      "date": "2026-12-22",
+      "borrower": "CtrlS Datacenters (Indian Bank)",
+      "instrument": "loan",
+      "amount_usd_b": 0.269425585,
+      "source_url": "https://www.livemint.com/news/ctrls-yotta-raise-over-500-million-data-center-loans-11797931307342.html",
+      "status": "media_reported_secured",
+      "note": "Bloomberg via Mint: approx. INR 25B bilateral expansion facility, about eight years at 9–9.5%. Not company confirmed; day of signing, draws and AI-only share undisclosed. Date is publication, FX is Reuters Dec 22 close. Avoid rebooking on confirmation.",
+      "recorded_at": "2026-12-27",
+      "date_basis": "first_report_not_signature",
+      "approx_inr_b": 25,
+      "usd_inr": 92.79,
+      "fx_url": "https://www.reuters.com/world/india/rupee-weighed-down-by-fading-inflows-oil-pressures-waning-momentum-2026-12-22/"
+    },
+    {
+      "date": "2026-12-22",
+      "borrower": "Yotta Data Services (Indian Bank)",
+      "instrument": "loan",
+      "amount_usd_b": 0.237094514,
+      "source_url": "https://www.livemint.com/news/ctrls-yotta-raise-over-500-million-data-center-loans-11797931307342.html",
+      "status": "media_reported_secured",
+      "note": "Bloomberg via Mint: approx. INR 22B bilateral expansion facility, about eight years at ~9%. Not company confirmed; day of signing, draws and AI-only share undisclosed. Date is publication; same FX as CtrlS. Avoid rebooking on confirmation.",
+      "recorded_at": "2026-12-27",
+      "date_basis": "first_report_not_signature",
+      "approx_inr_b": 22,
+      "usd_inr": 92.79,
+      "fx_url": "https://www.reuters.com/world/india/rupee-weighed-down-by-fading-inflows-oil-pressures-waning-momentum-2026-12-22/"
+    },
+    {
+      "date": "2026-11-09",
+      "borrower": "Uniserve Communications (369 Terminal, 11月历史补录)",
+      "instrument": "loan",
+      "amount_usd_b": 0.001982582,
+      "source_url": "https://uniserve.com/about/newsroom/press-coverage/uniserve-announces-4-million-loan-financing-update-and-exercise-of-warrants",
+      "status": "committed_equipment_slice_only",
+      "note": "Historical catch-up, not a new December loan. Nov 9 C$4M commitment at 8%; Dec 23 update reports C$3.75M drawn after Dec 8 amendment. Include only C$2.8M allocated to four B300 systems, exclude C$1.2M working capital. Bank of Canada Nov 9 CAD1.4123/USD.",
+      "recorded_at": "2026-12-27",
+      "addition_type": "historical_catch_up",
+      "original_source": "https://wwww.stockwatch.com/News/Item/Z-C%21COMP-3881060/C/COMP",
+      "fx_url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?end_date=2026-11-09&start_date=2026-11-09",
+      "usd_cad": 1.4123
     }
   ],
-  "ledger_note": "68 disclosed 2026 items totaling $432.5129125B through Dec 20. Partial gross face/commitment ledger including separately labeled historical additions, not net borrowing. Exclude overlaps and refinancings from incremental bridge, not from historical record. Only add a later facility upsize or repricing delta. Oracle Q2 signing date unresolved; do not rebook on draw."
+  "ledger_note": "72 disclosed items totaling $433.075509181B through Dec 27. Partial ledger of face amounts/commitments, not net proceeds. Use only previously uncounted financing, not subsequent draws. Dec 27: public reports of $0.560614B (Duos note principal plus CtrlS/Yotta bank financing, not a draw measure). Add $0.001983B historical GPU tranche omitted from Nov. WhiteFiber draw, BXDCT/JAN and Blackstone closing not additive. CtrlS/Yotta included on first disclosed expansion funding date, exact signing dates unknown; excluding both gives 69.1163%. Keep broad coverage of facilities and issued debt and the November GS $1.1T denominator."
 }
